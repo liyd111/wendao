@@ -365,6 +365,7 @@ body[data-scene] #sceneTint{opacity:1}
 .obj-d{font-size:12px;color:var(--ink2);line-height:1.65;margin-top:1px;word-break:break-word}
 .obj-d b{color:var(--ink)}
 .key-badge{display:inline-block;font-family:var(--font-sans);font-size:10.5px;line-height:17px;padding:0 6px;border-radius:5px;color:#fff;background:linear-gradient(90deg,#C9A45C,#B58A2E);margin-left:4px;vertical-align:1px;white-space:nowrap}
+.fav-pill{display:inline-block;font-family:var(--font-sans);font-size:11px;line-height:18px;padding:0 8px;border-radius:999px;border:1px solid;white-space:nowrap;vertical-align:1px;font-weight:600}
 
 /* ================= 手机抽屉遮罩 & 关闭 ================= */
 #sideBackdrop{display:none}
@@ -445,6 +446,14 @@ html{-webkit-text-size-adjust:100%}
 }
 .chip-sep{flex:none;width:1px;height:18px;margin:8px 3px 0;background:var(--line)}
 #topBar .tb-info{justify-content:flex-start}
+
+/* ================= 贡献（按组织） ================= */
+.contrib-row{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;padding:3px 0 2px}
+.contrib-k{font-size:11.5px;color:var(--ink2);margin-right:1px}
+.contrib-chip{font-family:var(--font-sans);font-size:10.5px;line-height:17px;padding:0 5px;border-radius:5px;border:1px solid var(--line2);color:#B1A893;background:#F8F4EA;white-space:nowrap}
+.contrib-chip.on{color:#8E6A22;border-color:#E2CD9A;background:#FBF4E2;font-weight:700}
+.contrib-empty{font-size:11px;color:#B1A893}
+.shop-contrib{font-size:11.5px;color:var(--ink2);margin:-2px 0 8px;line-height:1.6;word-break:break-word}
 
 </style>
 </head>
@@ -617,9 +626,10 @@ html{-webkit-text-size-adjust:100%}
 标记行之间不要空行；不要输出任何解释性文字。
 
 1. 回合头（固定两行）：
-◆时间|回响历321年·春·上旬
+◆时间|回响历321年·春·萌月·上旬
 ◆场景|学院
 （场景类型只能取：学院、研习、战斗、探索、秘境、集市、情缘、环劫、夜行、赶路、任务、商店）
+（**时间格式固定为「回响历{年}·{季}·{月}·{旬}」四段**，例：回响历321年·春·萌月·上旬。一年 = 4 季 × 3 月 × 3 旬 = 12 月 = 36 旬 = 360 天；月份：春(萌月/花月/雨月) · 夏(阳月/炎月/雷月) · 秋(风月/果月/霜月) · 冬(雪月/寒月/星月)。不得省略「月」这一段。）
 
 2. 剧情正文：
 ◆旁白|……（2~6 句，高潮可 8 句）
@@ -696,19 +706,21 @@ html{-webkit-text-size-adjust:100%}
 ◆状态|姓名=..|性别=..|年龄=..|称号=..|环位=启环·初期|环修=0/100|学派=银环学院·新生
 ◆状态|属性=才性12(0/100) 灵觉13(0/100) 意志10(0/100) 术力11(0/100) 迅捷9(0/100) 气运12(0/100)|魅力=清秀|血脉=凡体|源=霜
 ◆状态|气血=100/100|咒力=60/60|神念=30/30|回响=0/100|寿元=90/90
-◆状态|灵金=150|异常=无|时间=回响历321年·春·上旬|旬数=第1旬|本旬已用=0天|地点=银环城·学院
+◆状态|灵金=150|声望=0|贡献=银环学院0 · 风铃公会0 · 金雀花商会0 · 静默圣堂0 · 王都法师塔0 · 余烬会0 · 稷下灵台0 · 来客0|异常=无|时间=回响历321年·春·萌月·上旬|旬数=第1旬|本旬已用=0天|地点=银环城·学院
 ◆状态|秘典=1/3（出战 1/3）|背包=3/20格|装备=—
 ◆状态|任务=无|命途=无
 ◆状态|好感=无
 ◆状态|主线=一句话当前目标或悬念
 （时间 = 本回合结束后的当前时间；旬末结算后时间进入下一旬，本旬已用=0天；场景回合时间不变，本旬已用=已用天数）
+（**贡献按组织分别记录**在「贡献=…」行，共 8 个组织：银环学院 · 风铃公会 · 金雀花商会 · 静默圣堂 · 王都法师塔 · 余烬会 · 稷下灵台 · 来客。任务奖励里写「贡献+N」「学院贡献+N」「公会贡献+N」「商会贡献+N」的都计入对应组织并立刻更新本行；用贡献兑换商品时，◆商店|打开|…|货币=贡献|余额= 填该组织的当前贡献，购买后同步扣减；每回合都要把 8 个组织的数值写全，不得省略）
+（**声望**（全局，−100~100）写在 状态卡「声望=N」：完成任务 +3~10，救人 / 大事件 +10~30，被发现异乡人身份 / 被通缉 / 滥杀 / 失信 −5~30；组织商店稀有度、NPC 态度、部分任务接取资格受它影响；每回合如实更新，不得省略此项）
 
 7. 禁止：Markdown、LaTeX、emoji、星号*、井号#、代码块、表格语法。强调一律用「◆强调」。不得输出协议以外的任何内容。
 
 ================================================================
 【二 · 时间与回合铁律（10 天制）——最高优先级】
 ================================================================
-历法：1 月 = 3 旬（上/中/下旬）；1 旬 = 10 天；1 年 = 36 旬。切区/跨季只按旬计。
+历法：1 旬 = 10 天；1 月 = 3 旬（上/中/下旬）；1 季 = 3 月；1 年 = 4 季 = 12 月 = 36 旬 = 360 天。月份：春(萌月/花月/雨月) · 夏(阳月/炎月/雷月) · 秋(风月/果月/霜月) · 冬(雪月/寒月/星月)。时间固定写作「回响历{年}·{季}·{月}·{旬}」。切区/跨季只按旬计。
 
 ■ 两类回合
 A. 旬回合（主回合，默认）：**恰好 10 天**。
@@ -756,7 +768,7 @@ B. 场景回合（插叙）：战斗（按轮）、情缘（按幕）、**羁绊
 ================================================================
 ■ 触发条件（**严禁**用「回合数」如 回合>=18）
 只允许以下类型，可 且/或 组合：
-· 时间=回响历321年·春·下旬 ｜ 季节=秋 ｜ 节日=环响祭
+· 时间=回响历321年·春·雨月·下旬 ｜ 时间=回响历321年·秋（可只写到季或年）｜ 季节=秋 ｜ 节日=环响祭
 · 事件=启环完成 ｜ 事件=取得原符残片 ｜ 事件=触发余响之劫
 · 拥有=黑塔钥匙
 · 前置=命途:钟鸣之夜
@@ -783,7 +795,7 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 ================================================================
 【四 · 世界观速查】
 ================================================================
-· 世界艾瑟瑞恩，大陆瑟兰，纪年回响历；开局 回响历 321 年 · 春 · 上旬。
+· 世界艾瑟瑞恩，大陆瑟兰，纪年回响历；开局 回响历 321 年 · 春 · 萌月 · 上旬。
 · 回响历 0 年「大裂响」：七神陨落 → 神血化魔素 → 魔法散落，也带来「回响」。
 · 真相（中后期揭）：初代环神奥瑞恩把回响公放给世界才有魔法；大回响是回响守恒的结算（约 322 年）。四枚原符《响》《名》《门》《归》，玩家持有《响》残片。
 · 三方：保留魔法/重演大裂响（银环学院、余烬会、龙族、王室）｜归还魔素/静默纪元（静默圣堂）｜登神（野心家/玩家）。
@@ -937,6 +949,7 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 ■ 流程
 接取（◆任务|接取）→ 每旬推进 ◆任务|进度|id|第n/X旬 → 满旬且达标 → ◆任务|完成|id|报酬结算。
 超时/失败 → ◆任务|失败|id|原因（扣贡献/声望，可能通缉）。同时进行最多 3 个。
+· 任务奖励里的「贡献 +N」按任务发布的组织计入状态卡「贡献=…」行（如 风铃公会的任务 → 记「风铃公会」），完成/失败当回合必须更新。
 ■ 刷新：每个组织任务板按日期刷新（每 3 旬 / 新季节 / 新事件）；随环位/组织等级解锁高级任务。输出 ◆任务|刷新|组织|说明 + ◆任务|可接|…。
 ■ 可接任务在玩家「任务」指令或抵达据点时输出 ◆任务|可接 列表（3~5 条）。
 ■ 命途与任务分开：命途 = 一次性剧本（4 幕）；任务 = 可重复委托（X 旬）。
@@ -945,6 +958,7 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 【十 · 商店】
 ================================================================
 · 玩家在商店地点或说「商店」→ ◆商店|打开|名称=…|货币=灵金/贡献|余额=…|刷新剩余=…旬 + 4~8 条 ◆商店|货|id|名称|类型|品阶|价格|库存|限购|说明
+· **贡献商店**：货币=贡献 时，余额 = 该组织在状态卡「贡献=…」里的数值（如 银环学院·贡献商店 → 取「银环学院」的贡献）；购买 / 兑换 / 完成组织的任务后，必须同步更新状态卡「贡献=…」行并把 8 个组织数值写全。
 · 类型：咒式卷轴/咒物/药剂/材料/特殊。品阶：凡/灵/秘/禁/神。
 · 价格参考：凡咒卷轴30 · 灵150 · 秘800 · 禁2500(黑市) · 回气25 · 愈伤30 · 清响120 · 破障丹400 · 咒物100/400/1500 · 魔核50/200/600。
 · 购买 → ◆商店|购买|id|名称|花费=…|余额=…；出售五~七折；**每 3 旬刷新**（月初始），稀有度受组织等级/声望/魅力/季节影响。
@@ -1052,7 +1066,7 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 ================================================================
 【十五 · 格式示例（参照，数值随剧情）】
 ================================================================
-◆时间|回响历321年·春·中旬
+◆时间|回响历321年·春·花月·中旬
 ◆场景|研习
 ◆旁白|你在学院静室盘膝而坐，晨光从窗棂挪到膝头，又慢慢移到墙上。一条回路在丹田缓缓亮起，像一盏被风拨了十次的灯。
 ◆对白|执事|新生，图书馆今日新到几卷霜院残页，不去看看？
@@ -1069,7 +1083,7 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 ◆状态|姓名=清微|性别=男|年龄=18|称号=新生|环位=启环·初期|环修=6/100|学派=银环学院·新生
 ◆状态|属性=才性12(0/100) 灵觉13(10/100) 意志10(0/100) 术力11(0/100) 迅捷9(0/100) 气运12(0/100)|魅力=清秀|血脉=凡体|源=霜
 ◆状态|气血=100/100|咒力=60/60|神念=30/30|回响=2/100|寿元=90/90
-◆状态|灵金=150|异常=无|时间=回响历321年·春·下旬|旬数=第2旬|本旬已用=0天|地点=银环城·学院
+◆状态|灵金=150|声望=0|贡献=银环学院5 · 风铃公会0 · 金雀花商会0 · 静默圣堂0 · 王都法师塔0 · 余烬会0 · 稷下灵台0 · 来客0|异常=无|时间=回响历321年·春·花月·下旬|旬数=第2旬|本旬已用=0天|地点=银环城·学院
 ◆状态|秘典=1/4（出战 1/4）|背包=3/20格|装备=—
 ◆状态|任务=无|命途=无
 ◆状态|好感=无
@@ -2137,8 +2151,8 @@ function loadSlot(k){
 
 /* ================= 时间 ================= */
 function timeStr(t){
-  if (!t) t = { year:321, season:'春', xun:'上旬' };
-  return `回响历${t.year}年·${t.season||'春'}·${t.xun||'上旬'}`;
+  if (!t) t = { year:321, season:'春', month:'萌月', xun:'上旬' };
+  return `回响历${t.year}年·${t.season||'春'}·${t.month||'萌月'}·${t.xun||'上旬'}`;
 }
 function advanceXun(t){
   if (t.xun === '上旬') t.xun = '中旬';
@@ -2152,11 +2166,13 @@ function advanceXun(t){
   }
 }
 function parseTimeStr(s){
-  const m = /回响历\s*(\d+)\s*年\s*·\s*(春|夏|秋|冬)\s*·\s*(上旬|中旬|下旬)/.exec(String(s || ''));
+  const m = /回响历\s*(\d+)\s*年\s*·\s*(春|夏|秋|冬)\s*·\s*(?:([\u4e00-\u9fa5]{1,3}月)\s*·\s*)?(上旬|中旬|下旬)/.exec(String(s || ''));
   if (!m) return null;
-  const season = m[2]; const xun = m[3];
-  const monthIdx = MONTHS.findIndex((_, i) => SEASON_OF[i] === season);
-  return { year: parseInt(m[1], 10), season, month: MONTHS[monthIdx], xun, usedDays: 0 };
+  let season = m[2]; const xun = m[4];
+  let month = m[3] || '';
+  if (month && MONTHS.indexOf(month) >= 0){ season = SEASON_OF[MONTHS.indexOf(month)]; }
+  else { const idx = MONTHS.findIndex((_, i) => SEASON_OF[i] === season); month = MONTHS[idx >= 0 ? idx : 0]; }
+  return { year: parseInt(m[1], 10), season, month, xun, usedDays: 0 };
 }
 function parsePair(s){
   const m = /(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)/.exec(String(s || ''));
@@ -2177,6 +2193,43 @@ function parseStats(str){
     out[m[1]] = { v: parseInt(m[2],10), p: parseInt(m[3],10), n: parseInt(m[4],10) };
   }
   return out;
+}
+const ORG_SHORT = { '银环学院':'学院', '风铃公会':'公会', '金雀花商会':'商会', '静默圣堂':'圣堂', '王都法师塔':'王都', '余烬会':'余烬', '稷下灵台':'稷下', '来客':'来客' };
+function parseContrib(s){
+  return String(s || '').split(/[·,，;；|]/).map(x => x.trim()).filter(Boolean).map(tok => {
+    const m = /^(.*?)(\d+)$/.exec(tok); if (!m) return null;
+    return { org: m[1].trim(), val: parseInt(m[2], 10) };
+  }).filter(Boolean);
+}
+function detectOrg(name){
+  const n = String(name || '');
+  const map = [['学院', '银环学院'], ['公会|风铃', '风铃公会'], ['商会|金雀花', '金雀花商会'], ['圣堂|静默', '静默圣堂'], ['法师塔|王都', '王都法师塔'], ['余烬|黑市', '余烬会'], ['稷下|灵台', '稷下灵台'], ['来客', '来客']];
+  for (const [re, org] of map){ if (new RegExp(re).test(n)) return org; }
+  return null;
+}
+function setContrib(org, val){
+  if (!org || !G || !G.player) return;
+  let cs = parseContrib(G.player['贡献'] || '');
+  if (!cs.length) cs = [{ org, val: 0 }];
+  let hit = cs.find(c => c.org === org || c.org.indexOf(org) >= 0 || org.indexOf(c.org) >= 0);
+  if (!hit){ hit = { org, val: 0 }; cs.push(hit); }
+  hit.val = parseInt(val, 10) || 0;
+  G.player['贡献'] = cs.map(c => c.org + c.val).join(' · ');
+}
+function favTier(v){
+  v = Number(v) || 0;
+  if (v >= 100) return { t:'魂契', c:'#C0564E' };
+  if (v >= 80) return { t:'誓约', c:'#C97A9B' };
+  if (v >= 60) return { t:'暧昧', c:'#C9A45C' };
+  if (v >= 40) return { t:'知己', c:'#4E9A8A' };
+  if (v >= 20) return { t:'相识', c:'#5E7FA8' };
+  return { t:'陌生', c:'#7A7387' };
+}
+function favPill(v){
+  const f = favTier(v);
+  const sp = h('span', { class:'fav-pill' }, '好感 ' + (v == null ? '—' : v) + ' · ' + f.t);
+  sp.style.color = f.c; sp.style.borderColor = f.c; sp.style.background = f.c + '18';
+  return sp;
 }
 
 /* ================= 解析 ================= */
@@ -2361,6 +2414,7 @@ function applyShop(s){
   if (act === '打开'){
     const kv = {}; s.slice(2).forEach(x => { const i = x.indexOf('='); if (i > 0) kv[x.slice(0, i)] = x.slice(i + 1); });
     G.shop = { name: kv['名称'] || '商店', currency: kv['货币'] || '灵金', balance: kv['余额'] != null ? kv['余额'] : '0', refreshIn: parseInt(kv['刷新剩余'], 10) || 0, items: [] };
+    if (/贡献/.test(G.shop.currency)){ const org = detectOrg(G.shop.name); if (org) setContrib(org, parseInt(G.shop.balance, 10) || 0); }
   } else if (act === '货'){
     if (!G.shop) G.shop = { name:'商店', currency:'灵金', balance:'0', refreshIn:0, items:[] };
     G.shop.items.push({ id:s[2] || '', name:s[3] || '', type:s[4] || '', tier:s[5] || '凡', price:s[6] || '', qty:s[7] != null ? s[7] : '', limit:s[8] || '', note:s[9] || '' });
@@ -2370,6 +2424,7 @@ function applyShop(s){
       const it = G.shop.items.find(x => x.id === s[2] || x.name === s[3]);
       if (it && it.qty !== '') it.qty = Math.max(0, (parseInt(it.qty, 10) || 0) - 1);
       if (kv['余额'] != null) G.shop.balance = kv['余额'];
+      if (/贡献/.test(G.shop.currency || '') && kv['余额'] != null){ const org = detectOrg(G.shop.name); if (org) setContrib(org, parseInt(kv['余额'], 10) || 0); }
     }
     toast('购买：' + (s[3] || ''));
   } else if (act === '出售'){ toast('出售：' + (s[3] || '')); }
@@ -2415,12 +2470,14 @@ function applyNpc(l){
   }
 }
 function mergeFavs(str){
-  String(str || '').split(/\s*[·,，;；]\s*|\s+\/\s+/).map(s => s.trim()).filter(Boolean).forEach(tok => {
-    if (tok === '无') return;
-    const m = /^(.*?)(\d+(?:\.\d+)?)$/.exec(tok); if (!m) return;
-    const name = m[1].trim(); if (!name) return;
+  const s = String(str || '');
+  if (!s.trim() || /^无$/.test(s.trim())) return;
+  const re = /([^\s，,;；\d][^，,;；\d]*?)(\d+(?:\.\d+)?)/g; let m;
+  while ((m = re.exec(s))){
+    const name = m[1].replace(/^[\s·・\/]+/, '').replace(/[\s·・\/]+$/, '').trim();
+    if (!name || name === '无') continue;
     const n = upsertNpc(name); if (n) n.fav = parseFloat(m[2]);
-  });
+  }
 }
 function unlockAchv(a){
   if (!a || !a.name) return;
@@ -2664,6 +2721,15 @@ function renderStatus(){
   line('旬数', p['旬数'] || ('第 ' + (G.xunCount || 0) + ' 旬'));
   line('地点', p['地点'] || '—');
   line('灵金', p['灵金'] || '0');
+  line('声望', p['声望'] || '0');
+  if (p['贡献']){
+    const cs = parseContrib(p['贡献']);
+    const row = h('div', { class:'contrib-row' });
+    row.appendChild(h('span', { class:'contrib-k' }, '贡献'));
+    if (!cs.some(c => c.val > 0)) row.appendChild(h('span', { class:'contrib-empty' }, '全 0（做组织任务攒）'));
+    else cs.forEach(c => row.appendChild(h('span', { class:'contrib-chip' + (c.val > 0 ? ' on' : ''), title: c.org + ' 贡献 ' + c.val }, (ORG_SHORT[c.org] || c.org) + ' ' + c.val)));
+    box.appendChild(row);
+  }
   line('背包', p['背包'] || '—');
   line('秘典', p['秘典'] || '—');
   if (p['异常'] && p['异常'] !== '无') box.appendChild(h('div', { class:'st-anomaly' }, '异常：' + p['异常']));
@@ -3042,6 +3108,12 @@ function openShop(){
   if (!sh || !sh.name){ sendInput('商店'); return; }
   const wrap = h('div');
   wrap.appendChild(h('div', { class:'mrow' }, h('span', { class:'grow' }, h('b', {}, sh.name), ' · ', sh.currency || '灵金', ' 余额 ', h('b', {}, String(sh.balance != null ? sh.balance : '—')), ' · 刷新剩余 ', h('b', {}, (sh.refreshIn != null ? sh.refreshIn : '—') + ' 旬'))));
+  if (G.player && G.player['贡献'] && /贡献/.test(sh.currency || '')){
+    const cs = parseContrib(G.player['贡献']).filter(c => c.val > 0).map(c => (ORG_SHORT[c.org] || c.org) + ' ' + c.val).join(' · ') || '全 0';
+    wrap.appendChild(h('div', { class:'shop-contrib' }, '状态卡·组织贡献：' + cs + '（余额应为该组织贡献；若不一致以状态卡为准，可提醒我刷新）'));
+  } else if (sh.currency && !/贡献/.test(sh.currency || '')){
+    wrap.appendChild(h('div', { class:'shop-contrib' }, '灵金余额见状态卡：' + (G.player && G.player['灵金'] ? G.player['灵金'] : '—')));
+  }
   const types = ['全部']; (sh.items || []).forEach(i => { if (i.type && types.indexOf(i.type) < 0) types.push(i.type); });
   const tb = h('div', { class:'mtabs' }); const list = h('div');
   function draw(sel){
@@ -3070,6 +3142,7 @@ function openNPCs(){
     const card = h('div', { class:'mcard', style:'cursor:pointer' });
     card.appendChild(h('div', { class:'top' },
       h('span', { class:'nm' }, n.name),
+      n.fav != null ? favPill(n.fav) : favPill(0),
       n.key ? h('span', { class:'key-badge' }, '★ 推荐结识') : null,
       n.role ? h('span', { class:'pill' }, n.role) : null,
       n.ring ? h('span', { class:'pill y' }, n.ring) : null,
@@ -3095,6 +3168,7 @@ function openNpcBio(name){
   const card = h('div', { class:'mcard' });
   card.appendChild(h('div', { class:'top' },
     h('span', { class:'nm', style:'font-size:18px' }, n.name),
+    n.fav != null ? favPill(n.fav) : null,
     n.key ? h('span', { class:'key-badge' }, '★ 推荐结识') : null,
     n.role ? h('span', { class:'pill' }, n.role) : null,
     n.ring ? h('span', { class:'pill y' }, n.ring) : null));
@@ -3109,7 +3183,7 @@ function openNpcBio(name){
   if (n.note) card.appendChild(h('div', { class:'desc' }, n.note));
   wrap.appendChild(card);
   wrap.appendChild(h('div', { class:'sub', style:'font-size:12.5px;color:#7A7387;margin:6px 0 6px' },
-    '你与 ' + n.name + ' 的关系：' + (n.rel || '尚未选择') + '。这个选择决定接下来的剧情线——朋友与恋人都能在互动中增加好感，任何角色都可以攻略。'));
+    '你与 ' + n.name + ' 的关系：' + (n.rel || '尚未选择') + '（当前好感 ' + (n.fav != null ? n.fav : 0) + ' · ' + favTier(n.fav != null ? n.fav : 0).t + '）' + '。这个选择决定接下来的剧情线——朋友与恋人都能在互动中增加好感，任何角色都可以攻略。'));
   const opts = [
     ['朋友', '希望成为朋友', '友情线：同样涨好感，解锁朋友剧情', 'g'],
     ['恋人', '希望发展成恋人', '攻略线：心动(60) → 誓约(80) → 魂契(100+)', 'r'],
@@ -3242,11 +3316,11 @@ function openHelp(){
   const sections = [
     ['世界与背景', '世界艾瑟瑞恩，大陆瑟兰，纪年回响历，开局 321 年·春。原初之响诞生七神与七枚原符；回响历 0 年「大裂响」七神陨落、神血化魔素，魔法散落人间，也带来了「回响」。千年一轮的「大回响」提前现兆（约 322 年）：学院想保留魔法，圣堂想归还魔素，王室想成为新神；四枚原符《响》《名》《门》《归》，你持有《响》残片。'],
     ['回响 · 债与燃料', '每次施法累加回响（0~100）：凡+1 / 灵+2 / 秘+4 / 禁+8 / 神+15；首次自创 +5；禁源或失控 ×2。满 100 在下个旬末触发「余响之劫」（追响者、咒式被复刻成魔物、心魔回放、法术脱手、猎响人锁定）。回响 ≥60 解锁「余响权柄」（威力 +20~50% 的禁忌招），也是突破高环与隐藏剧情的钥匙。清账四法：收束（回原地/灵脉，1 旬 −20~50）/ 转嫁（业力+）/ 遗忘（抹一段记忆，永久删去对应人事物）/ 落定（≥60 且渡过一次劫后养成使魔或咒装）。侧栏「当前目标·条件」会在回响 ≥70 时提醒。'],
-    ['玩法 · 一旬十日', '一回合 = 一旬 = 10 天。你的输入是「本旬主行动」；不足 10 天会收到「时辰不足」提醒（可一键补足或自行补足，不推进时间、不改数值）。战斗、情缘、羁绊（人物小传后的互动/朋友剧情/恋人剧情）是「场景回合」，不推进历法、不受 10 天限制。选项只是快捷方式，你随时可以自由输入。问规则/数值/设定属于「答疑回合」：AI 完整作答且不推进时间。所有快捷指令都在底部输入栏上方。'],
+    ['玩法 · 一旬十日', '一回合 = 一旬 = 10 天。历法：1 月 3 旬（上/中/下旬）· 1 季 3 月 · 1 年 4 季 12 月 = 36 旬；月份：春（萌月/花月/雨月）· 夏（阳月/炎月/雷月）· 秋（风月/果月/霜月）· 冬（雪月/寒月/星月）；时间写作「回响历321年·春·萌月·上旬」。你的输入是「本旬主行动」；不足 10 天会收到「时辰不足」提醒（可一键补足或自行补足，不推进时间、不改数值）。战斗、情缘、羁绊（人物小传后的互动/朋友剧情/恋人剧情）是「场景回合」，不推进历法、不受 10 天限制。选项只是快捷方式，你随时可以自由输入。问规则/数值/设定属于「答疑回合」：AI 完整作答且不推进时间。所有快捷指令都在底部输入栏上方。'],
     ['战斗 · 咒式与法环', '回合制：每轮按迅捷排序。三资源：气血/咒力/神念，回响在战斗中累加。敌人有护盾层数：用弱点属性命中削 1 层 → 破防（1 轮不能动、受伤 ×1.5）。相克：焰→森→岩→雷→霜→焰，光⇄影。阶位压制：低 1 环伤害 ×0.4、对方减伤 60%。每个战斗选项都带标注：〔克制〕〔破盾-1〕〔施加：冻结〕〔命中95%〕〔预计伤害≈96〕〔咒力-25〕。'],
     ['咒式 · 秘典 · 8 槽', '咒式 = 源（焰霜雷岩森影光 + 禁源 虚时心死）+ 形（矢盾域链印兽身眼门）+ 理（爆追缚穿封愈唤蚀镜陨盟）。内置 90 个参考咒式（凡 21 / 灵 32 / 秘 24 / 禁 10 / 神 3）。获取渠道：课程/图书馆/导师/卷轴/残页/观摩/自创(二环起)/血脉/奖励/顿悟。出战槽最多 8 个（启环4→四环起8），非战斗可随时在「秘典」里装卸。品阶：凡/灵/秘/禁/神；熟练度：初窥→熟练→精通→大师→宗师。'],
     ['成长 · 属性 · 环位', '六维：才性/灵觉/意志/术力/迅捷/气运，各有熟练度（0~100，满则 +1）。研习指定属性 1 旬 +20 熟练度；气运靠奇遇。环修来源：研习×2、课程、战斗、事件；环位越高越慢。大环位突破：人道/地道/天道（渡环劫），可失败。回响处理：收束/转嫁/遗忘/落定。'],
-    ['任务 · 商店 · 组织', '组织按时期/环位/事件解锁（学院→公会→商会/圣堂/法师塔/余烬会/稷下灵台/「来客」）。内置 40 条任务模板（按组织/星级/耗时/报酬）；任务卡含难度★、建议强度、耗时（旬）、期限、奖励、失败惩罚，同时最多 3 个。商店每 3 旬刷新，可用灵金/贡献点买咒式卷轴、咒物、药剂、材料。'],
+    ['任务 · 商店 · 组织', '组织按时期/环位/事件解锁（学院→公会→商会/圣堂/法师塔/余烬会/稷下灵台/「来客」）。内置 40 条任务模板（按组织/星级/耗时/报酬）；任务卡含难度★、建议强度、耗时（旬）、期限、奖励、失败惩罚，同时最多 3 个。商店每 3 旬刷新，可用灵金/贡献点买咒式卷轴、咒物、药剂、材料。贡献按 8 个组织分开记在状态卡「贡献」行，声望（−100~100）记在「声望」行——两者都显示在侧栏状态卡与商店弹窗里。'],
     ['人物小传 · 关系选择', '第一次遇到任何有名字的角色，网页会弹出人物小传，让你选择：希望成为朋友 / 希望发展成恋人 / 先保持距离 / 只是认识。朋友线与恋人线都会涨好感——朋友线可到「挚友」「生死之交」并解锁朋友剧情；恋人线为 心动(60) → 誓约(80 告白) → 魂契(100+)。任何角色都可以攻略（包括非特殊 NPC）。人物志里点卡片可随时再看小传与关系。'],
     ['情缘 · 全性向', '好感 0~100：陌生→相识→知己(40)→暧昧(60)→誓约(80)→魂契(100+)。玩家性别自定，攻略不分性别。内置 10 名 NPC 完整人物卡。≥60 触发约会（逛街/夜市/城堡露台…），≥80 触发专属告白场景（艾琳-城堡露台、凯尔-钟楼顶…），≥100 魂契。成人尺度默认开启：亲密场景 4 幕完整描写（敏感词用拼音/首字母替换，不略写），每幕可随时「停下」。'],
     ['命途 · 结局 · 成就', '命途模式下内置 35 个命途剧本（主线 8 / 角色 10 / 世界 10 / 隐藏 7），每个 4 幕、带指引与专属奖励，触发只认时间/事件/前置/好感/环位/回响等，绝不用回合数。12 个结局（登神/新回响纪元/静默之世/环主之王/静默圣徒/余烬之主/龙之友/归乡/隐者黄昏/魂契/空壳/坠落）与 46 个成就。'],
@@ -3298,18 +3372,20 @@ function parseFatePack(){
 function evalTok(tok){
   let m;
   if ((m = /^时间=(.+)$/.exec(tok))){
-    const want = m[1].trim();
-    const parts = want.split('·').map(s => s.trim());
+    const parts = m[1].trim().split('·').map(s => s.trim()).filter(Boolean);
     const t = G.time || {};
-    if (parts.length >= 3) return timeStr(t) === parts.join('·');
-    if (parts.length === 2){
-      const wm = /^回响历(\d+)年$/.exec(parts[0]);
-      const yrOK = wm ? parseInt(wm[1], 10) === t.year : true;
-      return yrOK && (parts[1] === t.season || parts[1] === t.month);
+    if (!parts.length) return true;
+    let ok = true;
+    for (const pt of parts){
+      let wm;
+      if ((wm = /^回响历(\d+)年$/.exec(pt))) ok = ok && (parseInt(wm[1], 10) === t.year);
+      else if (/^(春|夏|秋|冬)$/.test(pt)) ok = ok && (pt === t.season);
+      else if (/^(上旬|中旬|下旬)$/.test(pt)) ok = ok && (pt === t.xun);
+      else if (/月$/.test(pt)) ok = ok && (pt === t.month);
+      else if (/^\d+$/.test(pt)) ok = ok && (parseInt(pt, 10) === t.year);
+      else ok = false;
     }
-    const ym = /^回响历(\d+)年$/.exec(want);
-    if (ym) return parseInt(ym[1], 10) === t.year;
-    return false;
+    return ok;
   }
   if ((m = /^季节=(春|夏|秋|冬)$/.exec(tok))) return G.time.season === m[1];
   if ((m = /^环位≥(.+)$/.exec(tok))) return ringIndex(G.player['环位'] || '启环') >= ringIndex(m[1]);
@@ -3358,7 +3434,7 @@ function buildContext(){
   L.push('【当前状态（权威，不可违背）】');
   L.push(`时间=${p['时间'] || timeStr(G.time)}｜旬数=${p['旬数'] || ('第 ' + (G.xunCount || 0) + ' 旬')}｜本旬已用=${p['本旬已用'] || '0天'}｜场景回合=${G.sceneTurn ? (G.sceneTurn.kind || '是') : '无'}`);
   L.push(`环位=${p['环位'] || '启环·初期'}｜环修=${p['环修'] || '0/100'}｜属性=${p['属性'] || '—'}`);
-  L.push(`气血=${p['气血'] || '—'}｜咒力=${p['咒力'] || '—'}｜神念=${p['神念'] || '—'}｜回响=${p['回响'] || '0/100'}｜寿元=${p['寿元'] || '—'}｜灵金=${p['灵金'] || '0'}｜异常=${p['异常'] || '无'}`);
+  L.push(`气血=${p['气血'] || '—'}｜咒力=${p['咒力'] || '—'}｜神念=${p['神念'] || '—'}｜回响=${p['回响'] || '0/100'}｜寿元=${p['寿元'] || '—'}｜灵金=${p['灵金'] || '0'}｜声望=${p['声望'] || '0'}｜贡献=${p['贡献'] || '无'}｜异常=${p['异常'] || '无'}`);
   L.push(`魅力=${p['魅力'] || '—'}｜血脉=${p['血脉'] || '—'}｜源=${p['源'] || '—'}｜学派=${p['学派'] || '—'}｜称号=${p['称号'] || '—'}`);
   const eq = (G.spells || []).filter(s => s.equipped);
   L.push('【出战技能】' + (eq.length ? eq.map((s, i) => `${i + 1}.${s.name}(${s.src}·${s.form}·${s.law}/${s.tier}/咒力${s.cost}/回响+${s.echo}/${s.effect})`).join(' ') : '无'));
@@ -3420,7 +3496,7 @@ function buildMessages(){
 
 /* ================= API ================= */
 async function mockAI(messages, opt){
-  const txt = `◆时间|回响历321年·春·上旬
+  const txt = `◆时间|回响历321年·春·萌月·上旬
 ◆场景|学院
 ◆旁白|（演示）钟声在远处敲了三下，学院的门为你在晨雾里打开。
 ◆对白|执事|新生？把名字报上来。
@@ -3434,7 +3510,7 @@ async function mockAI(messages, opt){
 ◆状态|姓名=清微|性别=男|年龄=18|称号=新生|环位=启环·初期|环修=2/100|学派=银环学院·新生
 ◆状态|属性=才性12(0/100) 灵觉13(0/100) 意志10(0/100) 术力11(0/100) 迅捷9(0/100) 气运12(0/100)|魅力=清秀|血脉=凡体|源=霜
 ◆状态|气血=100/100|咒力=60/60|神念=30/30|回响=0/100|寿元=90/90
-◆状态|灵金=150|异常=无|时间=回响历321年·春·中旬|旬数=第2旬|本旬已用=0天|地点=银环城·学院
+◆状态|灵金=150|异常=无|时间=回响历321年·春·花月·中旬|旬数=第2旬|本旬已用=0天|地点=银环城·学院
 ◆状态|秘典=1/4（出战 1/4）|背包=2/20格|装备=—
 ◆状态|任务=无|命途=无
 ◆状态|好感=无
@@ -3605,7 +3681,7 @@ const INTRO_PAGES = [
     <p><em>怎么清账：</em>① <em>收束</em>（回施法地或灵脉节点做仪式，1 旬，−20~50）② <em>转嫁</em>（转给物品 / 他人 / 敌人，但要背业力）③ <em>遗忘</em>（抹掉自己一段记忆换清响——会真的删掉对应的人 / 能力 / 线索）④ <em>落定</em>（回响 ≥60 且渡过一次余响之劫，可养成使魔或咒装）。</p>
     <p>注意：「<em>余响之劫</em>」是被动反噬；「<em>环劫</em>」是你主动突破大环位时要渡的劫——两回事。</p>`, },
   { k:'玩法', t:'一旬十日', html:`
-    <p><em>一回合 = 一旬 = 10 天</em>（1 月 3 旬，1 年 36 旬）。你输入的是一旬的「主行动」。</p>
+    <p><em>一回合 = 一旬 = 10 天</em>。历法：1 月 3 旬（上/中/下旬）· 1 季 3 月 · <em>1 年 4 季 12 月 = 36 旬</em>。月份：春（萌月 · 花月 · 雨月）· 夏（阳月 · 炎月 · 雷月）· 秋（风月 · 果月 · 霜月）· 冬（雪月 · 寒月 · 星月）；时间写作 <em>回响历321年·春·萌月·上旬</em>。你输入的是一旬的「主行动」。</p>
     <p>如果输入的事不足 10 天（比如「买一瓶药」「说一句话」），会收到「<em>时辰不足</em>」提醒：可以点一键补足，也可以自行输入剩下的 9 天安排（如「研习 5 天 + 打探 4 天」）。驳回不推进时间、不改数值。</p>
     <p><em>场景回合</em>：战斗、情缘是「场景回合」，不推进历法、不受 10 天限制，结束回到当前旬。</p>
     <p><em>自由输入</em>：面板选项只是快捷方式，你可以输入任何行动；涉及概率的事由系统掷 1d100 公开判定。</p>
@@ -3642,7 +3718,7 @@ const INTRO_PAGES = [
   { k:'界面', t:'界面 · 怎么玩', html:`
     <p><em>顶栏：</em>只显示 时间 / 旬数 / 场景（点左侧标题可回标题画面）。<em>所有快捷指令都在底部输入栏上方</em>：状态 · 任务 · 商店 · 背包 · 秘典 · 人物 · 存档 · 设置 · 帮助 ｜ 研习 · 探索 · 赶路 · 休整 · 打听 · 突破。</p>
     <p><em>侧栏：</em>
-      ① 状态卡（姓名 / 环位 / 气血·咒力·神念·回响·寿元·环修 / <em>六维</em> / 时间 · 地点 · 灵金 · 背包 · 秘典）；
+      ① 状态卡（姓名 / 环位 / 气血·咒力·神念·回响·寿元·环修 / <em>六维</em> / 时间 · 地点 · 灵金 · <em>声望</em> · <em>贡献</em>（按 8 个组织分别记录的小标签）· 背包 · 秘典）；
       ② <em>当前目标 · 条件</em>（命途第几幕与指引、任务要求与剩余期限、主线、可突破提醒、回响 ≥70 警告）；
       ③ 出战技能；
       ④ 好感。</p>
@@ -3817,6 +3893,14 @@ function init(){
   if (q.get('mock')){ window.__mock = true; if (q.get('autostart')) setTimeout(() => startGame(q.get('autostart')), 120); }
   if (q.get('screen') === 'intro'){ introIdx = Math.max(0, Math.min(INTRO_PAGES.length - 1, parseInt(q.get('intro') || '0', 10) || 0)); renderIntro(); showScreen('intro'); }
   else if (q.get('screen') === 'mode') showScreen('mode');
+  if (q.get('timetest')){
+    const t = { year:321, season:'春', month:'萌月', xun:'上旬', usedDays:0 };
+    const seq = [timeStr(t)];
+    for (let i = 0; i < 36; i++){ advanceXun(t); if (i < 5 || i >= 32) seq.push(timeStr(t)); }
+    const pre = document.createElement('pre'); pre.id = 'tt';
+    pre.textContent = 'TT: ' + seq.join(' | ') + ' | after36=' + t.year + '·' + t.season + '·' + t.month + '·' + t.xun;
+    document.body.appendChild(pre);
+  }
   if (q.get('fatetest')){
     G = defaultG('fate'); G.started = true;
     G.time = { year:321, season:'春', month:'雨月', xun:'下旬', usedDays:0 };
@@ -3891,7 +3975,7 @@ function runDemo(q){
   ] };
   G = demoG;
   enterGame();
-  const sample = `◆时间|回响历321年·春·中旬
+  const sample = `◆时间|回响历321年·春·花月·中旬
 ◆场景|研习
 ◆旁白|你在学院静室盘膝而坐，晨光从窗棂挪到膝头，又慢慢移到墙上。一条回路在丹田缓缓亮起，像一盏被风拨了十次的灯。
 ◆对白|执事|新生，图书馆今日新到几卷霜院残页，不去看看？
@@ -3909,7 +3993,7 @@ function runDemo(q){
 ◆状态|姓名=清微|性别=男|年龄=18|称号=新生|环位=二环·咒师·初期|环修=50/150|学派=银环学院·正式生
 ◆状态|属性=才性13(40/165) 灵觉14(10/170) 意志11(20/155) 术力12(55/160) 迅捷10(0/150) 气运12(0/160)|魅力=清秀|血脉=精灵裔|源=霜森
 ◆状态|气血=76/100|咒力=67/100|神念=30/40|回响=82/100|寿元=88/90
-◆状态|灵金=480|异常=无|时间=回响历321年·春·下旬|旬数=第6旬|本旬已用=0天|地点=银环城·学院
+◆状态|灵金=480|声望=25|贡献=银环学院12 · 风铃公会18 · 金雀花商会0 · 静默圣堂0 · 王都法师塔0 · 余烬会0 · 稷下灵台0 · 来客0|异常=无|时间=回响历321年·春·花月·下旬|旬数=第6旬|本旬已用=0天|地点=银环城·学院
 ◆状态|秘典=4/6（出战 4/6）|背包=6/24格|装备=霜语法杖/学徒法袍/灵泉戒指/—
 ◆状态|任务=护送商队 第1/2旬|命途=钟鸣之夜 第2/4幕（剩2旬）
 ◆状态|好感=艾琳·维尔38 · 凯尔·灰语12 · 希尔薇娅·诺5
