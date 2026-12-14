@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>万法余响 · 异界咒典</title>
+<meta name="author" content="浅绿也傀儡">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%236C5BA6' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23C9A45C'/%3E%3Cpath d='M32 6 L37 26 L32 32 L27 26 Z' fill='%236C5BA6'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -60,7 +61,9 @@ body[data-scene] #sceneTint{opacity:1}
 .brand-title{font-family:var(--font-kai);font-size:clamp(46px,9vw,86px);letter-spacing:.14em;margin:0;line-height:1.15;
   background:linear-gradient(180deg,#3A3352 0%,#6C5BA6 58%,#C9A45C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .brand-sub{font-size:13.5px;letter-spacing:.28em;color:var(--ink2);margin:4px 0 0}
-.brand-tag{font-family:var(--font-kai);font-size:16px;color:var(--purple);margin:14px 0 22px;letter-spacing:.12em}
+.brand-tag{font-family:var(--font-kai);font-size:16px;color:var(--purple);margin:14px 0 6px;letter-spacing:.12em}
+.brand-author{font-family:var(--font-kai);font-size:14px;color:var(--ink2);margin:0 0 22px;letter-spacing:.22em}
+.brand-author b{color:#B58A2E;font-weight:700;letter-spacing:.16em}
 .menu{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:0 auto}
 .menu .btn{width:100%;padding:12px 18px}
 .title-foot{font-size:12px;color:var(--ink2);margin-top:22px;letter-spacing:.06em}
@@ -440,6 +443,8 @@ html{-webkit-text-size-adjust:100%}
   .opt:hover:not(:disabled){transform:none}
   .sk-item{padding:6px 0}
 }
+.chip-sep{flex:none;width:1px;height:18px;margin:8px 3px 0;background:var(--line)}
+#topBar .tb-info{justify-content:flex-start}
 
 </style>
 </head>
@@ -487,6 +492,7 @@ html{-webkit-text-size-adjust:100%}
     <h1 class="brand-title">万法余响</h1>
     <div class="brand-sub">异 界 咒 典 · 高 自 由 魔 法 玄 幻 文 字 RPG</div>
     <div class="brand-tag">每一次施法，世界都记得。</div>
+    <div class="brand-author">作者 · <b>浅绿也傀儡</b></div>
     <div class="menu">
       <button id="btnNew" class="btn primary">开始新游戏</button>
       <button id="btnContinue" class="btn">继续游戏</button>
@@ -541,17 +547,6 @@ html{-webkit-text-size-adjust:100%}
       <span class="scene-badge" id="tbScene">学院</span>
       <span class="hide-m" id="tbXun">第 0 旬</span>
     </div>
-    <div class="tb-btns">
-      <button class="tb-btn" id="tbSide" title="状态">状态</button>
-      <button class="tb-btn" id="tbTasks" title="任务">任务<span class="bd hidden" id="bdTasks">0</span></button>
-      <button class="tb-btn" id="tbShop" title="商店">商店</button>
-      <button class="tb-btn" id="tbBag" title="背包">背包</button>
-      <button class="tb-btn" id="tbSpell" title="秘典">秘典</button>
-      <button class="tb-btn" id="tbNpc" title="人物志">人物</button>
-      <button class="tb-btn" id="tbSaves" title="存档">存档</button>
-      <button class="tb-btn" id="tbSettings" title="设置">设置</button>
-      <button class="tb-btn" id="tbHelp" title="帮助">帮助</button>
-    </div>
   </header>
 
   <div id="gameLayout">
@@ -579,7 +574,7 @@ html{-webkit-text-size-adjust:100%}
         <textarea id="inputBox" rows="1" placeholder="描述你这一旬要做什么（10 天）…  例：研习 10 天 / 打探 3 天 + 备装 7 天"></textarea>
         <button id="sendBtn">发送</button>
       </div>
-      <div class="input-hint" id="inputHint">回车发送 · Shift+回车换行 · 一回合 = 一旬（10 天）· 战斗/情缘为场景回合</div>
+      <div class="input-hint" id="inputHint">回车发送 · Shift+回车换行 · 一回合 = 一旬（10 天）· 战斗 / 情缘 / 羁绊为场景回合（不受 10 天限制）</div>
     </div>
   </div>
 
@@ -717,7 +712,7 @@ html{-webkit-text-size-adjust:100%}
 
 ■ 两类回合
 A. 旬回合（主回合，默认）：**恰好 10 天**。
-B. 场景回合（插叙）：战斗（按轮）、情缘（按幕）；**不推进历法、不计旬数、不受 10 天限制**；结束时输出 ◆场景回合|结束|本旬还剩 X 天，回到当前旬。
+B. 场景回合（插叙）：战斗（按轮）、情缘（按幕）、**羁绊（按幕：人物小传后的互动 / 【关系选择】的回应 / 朋友剧情 / 恋人剧情）**；**不推进历法、不计旬数、不受 10 天限制**；开头输出 ◆场景回合|战斗 / ◆场景回合|情缘|角色=…|场景=…|进度=… / ◆场景回合|羁绊|角色=…|场景=…|进度=…，结束时输出 ◆场景回合|结束|本旬还剩 X 天，回到当前旬。
 
 ■ 旬回合规则
 1. 玩家输入 = 本旬主行动。你必须把这一旬的 10 天铺满（主行动 + 旬内见闻/过渡/小事件），并在回合末输出 ◆旬末 结算。
@@ -732,10 +727,11 @@ B. 场景回合（插叙）：战斗（按轮）、情缘（按幕）；**不推
 | 4~9 天 | 短途赶路、打一场试炼 | 驳回 |
 | = 10 天 | 研习一旬、学院课程、打工、城中探索、标准赶路 | 接受 |
 | > 10 天 | 跨区赶路、闭关、长期委托 | 接受，但只结算 10 天 |
-| 战斗 / 情缘 | 施法、动手、邀约、告白、亲密 | 豁免（走场景回合） |
+| 战斗 / 情缘 / 羁绊 | 施法、动手、邀约、告白、亲密、关系选择、朋友/恋人剧情 | 豁免（走场景回合） |
 
 - 多行动可累加（「打探 2 天 + 研习 8 天」= 10 天 → 接受）。
 - 玩家输入若已处于◇场景回合◇中 → 不驳回。
+- **豁免清单（不受 10 天限制、不驳回、不推进历法）**：①战斗（含斗法、切磋、遭袭）②情缘（约会、告白、亲密）③羁绊（【关系选择】的回应、人物小传后的互动、朋友剧情、恋人剧情）。
 
 ■ 驳回（双轨：一键补足 + 自行补足）
 当输入不足 10 天且不属于豁免：
@@ -770,13 +766,15 @@ B. 场景回合（插叙）：战斗（按轮）、情缘（按幕）；**不推
 ■ 结构：固定 4 幕（硬上限），1 幕 = 1 个旬回合（战斗/情缘场景不占幕数）
 第1幕 前兆 → 第2幕 发展 → 第3幕 高潮 → 第4幕 终幕（三选一抉择 + 专属奖励 + 长期影响）
 
-■ 每幕必须：
-1. 输出 ◆命途|剧本名|进行|第X幕/共4幕|指引：目标 + 地点 + 关键人物
-2. 面板里给 ≥2 个〔命途〕推进选项 + 1 个「暂不理会」
-3. 状态卡「命途」行写明：`命途=钟鸣之夜 第2/4幕（剩2旬）`
-4. 若玩家本回合做了无关的事：旁白提醒一次，但**幕照常推进**。
-5. 4 幕走完仍未参与 → 进入「错过分支」（NPC 命运改变、奖励关闭、可能结怨），**不无限挂起**。
-6. 终幕输出 ◆命途|终章|名称|结局简述 与 ◆命途|奖励|名称|奖励名|效果。
+■ 每幕必须（**4 回合硬上限：每个剧本务必在 4 幕内结束**）：
+1. 输出 ◆命途|剧本名|进行|第X幕/共4幕|指引：目标 + 地点 + 关键人物（指引必须具体到「去哪、找谁、做什么」，玩家一眼能照着做）。
+2. 面板内必须再写一遍指引（◆强调 或 ◆行，写清 地点/人物/还差几旬），并在状态卡「命途」行写明：`命途=钟鸣之夜 第2/4幕（剩2旬）`。
+3. 面板里给 ≥2 个带〔命途〕标签的推进选项 + 1 个「暂不理会」。
+4. 若玩家本回合做了无关的事：旁白提醒一次，但**幕照常推进**（世界不等你）。
+5. **第 4 幕 = 终幕，必须在本回合收束**：给出三选一抉择，输出 ◆命途|终章|名称|结局简述 与 ◆命途|奖励|名称|奖励名|效果；状态卡「命途」行随后清为「无」。
+6. 若 4 幕走完玩家仍未参与 → 直接按「**错过分支**」结算（NPC 命运改变、奖励关闭、可能结怨），同样在本回合结束。
+7. **绝不允许第 5 幕、绝不允许挂着不结、绝不允许「下回合再说」**；若上一回合已是第 4 幕，本回合第一件事就是 ◆命途|终章。
+8. 战斗 / 情缘 / 羁绊场景回合不占幕数（在幕内穿插即可）。
 
 ■ 剧本格式（用于预写内容与 GM 自创）：
 id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
@@ -1019,12 +1017,13 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 · 玩家问完，可给 1~2 个「继续游戏」的选项（回到原本的行动）。
 
 ■ 二、关系选择（玩家在「人物小传」弹窗里选完关系后，会发来【关系选择】对 X：…）
-· 同样**不推进时间、不输出 ◆旬末**。
+· 同样**不推进时间、不输出 ◆旬末**（属于「羁绊」场景，不受 10 天限制）。
 · 用 2~4 句 ◆旁白 写出对方贴合性格的反应（若对方和你还不太熟，要写出「意外但不讨厌」）。
 · 好感变化：成为朋友 +3~6；发展成恋人 +3~6；保持距离/只是认识 不变或 −1。
 · 输出 ◆状态|好感=…（写全）；可给 1~2 个轻选项。
 · **任何角色都可以攻略**：包括 10 名特殊 NPC，也包括你现场创造的路人、店主、佣兵、学徒、敌人、异族。不得以「他不是特殊 NPC」为由拒绝。
 · 选择「朋友」的角色：后续走朋友线（同样涨好感，可触发挚友/生死之交剧情）；之后若玩家想改选恋人且好感 ≥60，允许。
+· 多幕的羁绊剧情（朋友剧情、恋人剧情）：**同样 ≤4 幕结束**，开头输出 ◆场景回合|羁绊|角色=…|场景=…|进度=1/…，每幕带一句明确指引（去哪/找谁/做什么），末尾输出 ◆场景回合|结束|本旬还剩 X 天。
 
 ■ 三、人物小传
 · 玩家第一次遇到任何一个有名字的角色 → 当回合输出一次 ◆人物|小传|姓名|身份|小传(1~2 句：外在+一个让人记住的细节)|喜好|雷区|推荐（重要人物末栏写「推荐」，普通角色省略）。
@@ -1542,6 +1541,8 @@ a_reburn｜回响重燃｜开启新周目
 · 好感 60/80/100 的节点用 ◆选项|情缘 提示玩家「邀约 / 表白」也不可以自动替玩家发起。
 
 ■ 五、通用规则
+· **羁绊 = 场景回合**：关系选择、朋友剧情、恋人剧情都不受 10 天限制、不推进历法（开头 ◆场景回合|羁绊|角色=…|场景=…|进度=1/…，结束 ◆场景回合|结束|本旬还剩 X 天）。
+· **每个羁绊剧情 ≤4 幕必须结束**：每幕必须有明确指引（去哪 / 找谁 / 做什么），第 4 幕必须收束并给结果与奖励；不得拖到第 5 幕，不得挂了不结。
 · 玩家可能同时攻略多人；两人好感均 ≥60 时触发修罗场（吃醋、竞争、要求表态）。
 · 选择「朋友」的角色不会被封锁：玩家之后想改选恋人，只要好感 ≥60 且剧情合理，允许。
 · 任何好感变化都要写进 ◆状态|好感=…；新角色首次登记写 ◆人物|小传。
@@ -2575,8 +2576,9 @@ function renderParsed(p, opt){
   if (p.time) turn.appendChild(h('div', { class:'time-line' }, '◈ ' + p.time));
   if (p.sceneStart && p.sceneStart.kind){
     const k = p.sceneStart.kind;
-    const nm = k === '情缘' ? '情缘 · 场景回合' : (k === '战斗' ? '战斗 · 场景回合' : k + ' · 场景回合');
-    turn.appendChild(renderBanner(nm, fmtSceneRest(p.sceneStart.rest), k === '情缘' ? '#C97A9B' : '#C0564E', false));
+    const nm = k === '情缘' ? '情缘 · 场景回合' : (k === '战斗' ? '战斗 · 场景回合' : (k === '羁绊' ? '羁绊 · 场景回合' : k + ' · 场景回合'));
+    const col = k === '情缘' ? '#C97A9B' : (k === '羁绊' ? '#4E9A8A' : '#C0564E');
+    turn.appendChild(renderBanner(nm, fmtSceneRest(p.sceneStart.rest), col, false));
   }
   if (p.rejected){
     turn.appendChild(renderReject(p.rejected));
@@ -3240,7 +3242,7 @@ function openHelp(){
   const sections = [
     ['世界与背景', '世界艾瑟瑞恩，大陆瑟兰，纪年回响历，开局 321 年·春。原初之响诞生七神与七枚原符；回响历 0 年「大裂响」七神陨落、神血化魔素，魔法散落人间，也带来了「回响」。千年一轮的「大回响」提前现兆（约 322 年）：学院想保留魔法，圣堂想归还魔素，王室想成为新神；四枚原符《响》《名》《门》《归》，你持有《响》残片。'],
     ['回响 · 债与燃料', '每次施法累加回响（0~100）：凡+1 / 灵+2 / 秘+4 / 禁+8 / 神+15；首次自创 +5；禁源或失控 ×2。满 100 在下个旬末触发「余响之劫」（追响者、咒式被复刻成魔物、心魔回放、法术脱手、猎响人锁定）。回响 ≥60 解锁「余响权柄」（威力 +20~50% 的禁忌招），也是突破高环与隐藏剧情的钥匙。清账四法：收束（回原地/灵脉，1 旬 −20~50）/ 转嫁（业力+）/ 遗忘（抹一段记忆，永久删去对应人事物）/ 落定（≥60 且渡过一次劫后养成使魔或咒装）。侧栏「当前目标·条件」会在回响 ≥70 时提醒。'],
-    ['玩法 · 一旬十日', '一回合 = 一旬 = 10 天。你的输入是「本旬主行动」；不足 10 天会收到「时辰不足」提醒（可一键补足或自行补足，不推进时间、不改数值）。战斗与情缘是「场景回合」，不推进历法、不受 10 天限制。选项只是快捷方式，你随时可以自由输入。问规则/数值/设定属于「答疑回合」：AI 完整作答且不推进时间。'],
+    ['玩法 · 一旬十日', '一回合 = 一旬 = 10 天。你的输入是「本旬主行动」；不足 10 天会收到「时辰不足」提醒（可一键补足或自行补足，不推进时间、不改数值）。战斗、情缘、羁绊（人物小传后的互动/朋友剧情/恋人剧情）是「场景回合」，不推进历法、不受 10 天限制。选项只是快捷方式，你随时可以自由输入。问规则/数值/设定属于「答疑回合」：AI 完整作答且不推进时间。所有快捷指令都在底部输入栏上方。'],
     ['战斗 · 咒式与法环', '回合制：每轮按迅捷排序。三资源：气血/咒力/神念，回响在战斗中累加。敌人有护盾层数：用弱点属性命中削 1 层 → 破防（1 轮不能动、受伤 ×1.5）。相克：焰→森→岩→雷→霜→焰，光⇄影。阶位压制：低 1 环伤害 ×0.4、对方减伤 60%。每个战斗选项都带标注：〔克制〕〔破盾-1〕〔施加：冻结〕〔命中95%〕〔预计伤害≈96〕〔咒力-25〕。'],
     ['咒式 · 秘典 · 8 槽', '咒式 = 源（焰霜雷岩森影光 + 禁源 虚时心死）+ 形（矢盾域链印兽身眼门）+ 理（爆追缚穿封愈唤蚀镜陨盟）。内置 90 个参考咒式（凡 21 / 灵 32 / 秘 24 / 禁 10 / 神 3）。获取渠道：课程/图书馆/导师/卷轴/残页/观摩/自创(二环起)/血脉/奖励/顿悟。出战槽最多 8 个（启环4→四环起8），非战斗可随时在「秘典」里装卸。品阶：凡/灵/秘/禁/神；熟练度：初窥→熟练→精通→大师→宗师。'],
     ['成长 · 属性 · 环位', '六维：才性/灵觉/意志/术力/迅捷/气运，各有熟练度（0~100，满则 +1）。研习指定属性 1 旬 +20 熟练度；气运靠奇遇。环修来源：研习×2、课程、战斗、事件；环位越高越慢。大环位突破：人道/地道/天道（渡环劫），可失败。回响处理：收束/转嫁/遗忘/落定。'],
@@ -3399,6 +3401,15 @@ function buildMessages(){
   if (G._fateCand && G._fateCand.length){
     const list = G._fateCand.map(c => `${c.id}（触发条件：${c.cond}${c.exact ? '；已知条件已满足' : '；未知条件需按剧情判定'}）`).join('；');
     m.push({ role:'system', content: `【命途候选】本旬可触发的剧本：${list}。若条件满足，请按 4 幕规则触发（◆命途|名称|进行|第1幕/共4幕|指引：… + 面板 + ≥2 个〔命途〕选项）；若未知条件不满足则忽略，不要强行触发。` });
+  }
+  if (G.fates && G.fates.active){
+    const act = G.fates.active.act || '';
+    const m4 = /第\s*(\d)\s*幕/.exec(act);
+    if (m4 && parseInt(m4[1], 10) >= 4){
+      m.push({ role:'system', content: '【命途终章硬性提示】当前剧本已到第 4/4 幕：本回合**必须**收束——给出三选一抉择，输出 ◆命途|终章|剧本名|结局简述 与 ◆命途|奖励|剧本名|奖励名|效果，并把状态卡「命途」行清为「无」。不得出现第 5 幕。' });
+    } else {
+      m.push({ role:'system', content: `【命途推进提示】当前命途「${G.fates.active.name}」${act}：每幕必须有明确指引（去哪 / 找谁 / 做什么，面板里再写一遍）；整个剧本务必在 4 幕内结束（第 4 幕 = 终幕收束，不允许第 5 幕或挂起）。` });
+    }
   }
   if (G._tickPending) m.push({ role:'system', content: '【系统提示】本旬为月末旬（每 3 旬）：请在推进剧情的同时输出 ◆商店|刷新|…|剩余=3旬 与 ◆世界|成长|旬数=3（并给出 ◆人物|成长 行）。' });
   if (G._echoPending) m.push({ role:'system', content: '【系统提示】玩家回响已满 100：本旬须触发「余响之劫」（参考主协议回响章）。' });
@@ -3629,14 +3640,14 @@ const INTRO_PAGES = [
     <p><em>全性向</em>：玩家性别自定，攻略不分性别；也可只走友谊 / 师徒 / 结义 / 宿敌 / 契约。</p>
     <p><em>尺度</em>：默认成人档；亲密场景 4 幕（铺垫 → 前戏 → 结合 → 余韵）完整描写、不略写，敏感词用拼音 / 首字母；每幕都能选择「停下」；设置里可改全年龄 / R15。</p>`, },
   { k:'界面', t:'界面 · 怎么玩', html:`
-    <p><em>顶栏：</em>状态 · 任务 · 商店 · 背包 · 秘典 · 人物 · 存档 · 设置 · 帮助。</p>
+    <p><em>顶栏：</em>只显示 时间 / 旬数 / 场景（点左侧标题可回标题画面）。<em>所有快捷指令都在底部输入栏上方</em>：状态 · 任务 · 商店 · 背包 · 秘典 · 人物 · 存档 · 设置 · 帮助 ｜ 研习 · 探索 · 赶路 · 休整 · 打听 · 突破。</p>
     <p><em>侧栏：</em>
       ① 状态卡（姓名 / 环位 / 气血·咒力·神念·回响·寿元·环修 / <em>六维</em> / 时间 · 地点 · 灵金 · 背包 · 秘典）；
       ② <em>当前目标 · 条件</em>（命途第几幕与指引、任务要求与剩余期限、主线、可突破提醒、回响 ≥70 警告）；
       ③ 出战技能；
       ④ 好感。</p>
     <p>手机上点顶栏「状态」打开侧栏抽屉，点遮罩或「关闭」收起；弹窗是底部抽屉样式。</p>
-    <p><em>底部：</em>快捷指令（研习 / 探索 / 赶路 / 休整 / 打听 / 突破 / 秘典 / 背包 / 任务 / 商店 / 关系 / 存档 / 帮助）+ 输入框（回车发送）。</p>
+    <p><em>底部：</em>快捷指令栏（状态 / 任务 / 商店 / 背包 / 秘典 / 人物 / 存档 / 设置 / 帮助 ｜ 研习 / 探索 / 赶路 / 休整 / 打听 / 突破）+ 输入框（回车发送）。手机上点「状态」打开侧栏抽屉。</p>
     <p><em>人物志：</em>点任意卡片看小传、关系、好感，重新选择关系。</p>
     <p>随时点「帮助」可回看这份说明与完整规则速查。存档自动保存在本机浏览器；「存档」里可手动存 3 槽、导出 / 导入 JSON。</p>`, }
 ];
@@ -3668,22 +3679,31 @@ function renderIntro(){
 }
 function buildChips(){
   const chips = [
+    ['状态', () => { if (window.matchMedia('(max-width:980px)').matches) toggleSide(); else openStatusModal(); }],
+    ['任务', () => openTasks()],
+    ['商店', () => { if (G && G.shop && G.shop.name) openShop(); else sendInput('商店'); }],
+    ['背包', () => openBackpack()],
+    ['秘典', openSpellbook],
+    ['人物', openNPCs],
+    ['存档', openSaves],
+    ['设置', openSettings],
+    ['帮助', openHelp],
+    null,
     ['研习', () => sendInput('研习 10 天')],
     ['探索', () => sendInput('探索周围 10 天')],
     ['赶路', () => sendInput('赶路 10 天')],
     ['休整', () => sendInput('休整 10 天')],
     ['打听', () => sendInput('打听消息 10 天')],
-    ['突破', () => sendInput('尝试突破')],
-    ['秘典', openSpellbook],
-    ['背包', () => openBackpack()],
-    ['任务', () => openTasks()],
-    ['商店', () => { if (G && G.shop && G.shop.name) openShop(); else sendInput('商店'); }],
-    ['关系', openNPCs],
-    ['存档', openSaves],
-    ['帮助', openHelp]
+    ['突破', () => sendInput('尝试突破')]
   ];
   const box = $('#chips'); box.innerHTML = '';
-  chips.forEach(([label, fn]) => { const b = h('button', { class:'chip', type:'button' }, label); b.addEventListener('click', fn); box.appendChild(b); });
+  chips.forEach(c => {
+    if (!c){ box.appendChild(h('span', { class:'chip-sep' })); return; }
+    const [label, fn] = c;
+    const b = h('button', { class:'chip', type:'button' }, label);
+    b.addEventListener('click', fn);
+    box.appendChild(b);
+  });
 }
 function renderTitleState(){
   const s = loadSaves();
@@ -3752,19 +3772,21 @@ function bindUi(){
   $$('.mode-card').forEach(c => c.addEventListener('click', () => startGame(c.getAttribute('data-mode'))));
 
   $('#tbBrand').addEventListener('click', () => { if (confirm('回到标题画面？（自动存档已保存）')) { showScreen('title'); renderTitleState(); } });
-  $('#tbSide').addEventListener('click', () => toggleSide());
   const bd = $('#sideBackdrop'); if (bd) bd.addEventListener('click', () => toggleSide(false));
   const sc = $('#sideClose'); if (sc) sc.addEventListener('click', () => toggleSide(false));
-  $('#tbTasks').addEventListener('click', () => openTasks());
-  $('#tbShop').addEventListener('click', () => { if (G.shop && G.shop.name) openShop(); else sendInput('商店'); });
-  $('#tbBag').addEventListener('click', () => openBackpack());
-  $('#tbSpell').addEventListener('click', openSpellbook);
-  $('#tbNpc').addEventListener('click', openNPCs);
-  $('#tbSaves').addEventListener('click', openSaves);
-  $('#tbSettings').addEventListener('click', openSettings);
-  $('#tbHelp').addEventListener('click', openHelp);
-  $('#sideSpellOpen').addEventListener('click', openSpellbook);
-  $('#sideNpcOpen').addEventListener('click', openNPCs);
+  const sso = $('#sideSpellOpen'); if (sso) sso.addEventListener('click', openSpellbook);
+  const sno = $('#sideNpcOpen'); if (sno) sno.addEventListener('click', openNPCs);
+  // 顶部旧按钮（已移到输入栏上方，若存在仍绑定）
+  const tb = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  tb('#tbSide', () => toggleSide());
+  tb('#tbTasks', () => openTasks());
+  tb('#tbShop', () => { if (G.shop && G.shop.name) openShop(); else sendInput('商店'); });
+  tb('#tbBag', () => openBackpack());
+  tb('#tbSpell', openSpellbook);
+  tb('#tbNpc', openNPCs);
+  tb('#tbSaves', openSaves);
+  tb('#tbSettings', openSettings);
+  tb('#tbHelp', openHelp);
 
   const ib = $('#inputBox');
   ib.addEventListener('keydown', (e) => {
