@@ -66,7 +66,7 @@ body[data-scene] #sceneTint{opacity:1}
 .title-foot{font-size:12px;color:var(--ink2);margin-top:22px;letter-spacing:.06em}
 
 /* ================= 介绍屏 ================= */
-.intro-card{width:min(760px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 26px 18px;box-shadow:var(--shadow)}
+.intro-card{width:min(760px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 26px 18px;box-shadow:var(--shadow);max-height:94dvh;overflow-y:auto}
 .intro-card h2{font-family:var(--font-kai);margin:0 0 10px;font-size:26px;letter-spacing:.08em;color:var(--ink3)}
 .intro-card .kicker{font-size:12px;letter-spacing:.22em;color:var(--gold);margin-bottom:2px}
 .intro-card p,.intro-card li{font-size:14.5px;color:var(--ink);margin:6px 0}
@@ -341,6 +341,106 @@ body[data-scene] #sceneTint{opacity:1}
   .intro-card h2{font-size:21px}
 }
 
+/* ================= 六维（侧栏） ================= */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 10px;padding:5px 0 4px;border-top:1px dashed var(--line2);border-bottom:1px dashed var(--line2);margin:5px 0 4px}
+.stat-item{display:flex;align-items:center;gap:5px;font-size:12px}
+.stat-item .sname{color:var(--ink2);width:2.6em;flex:none}
+.stat-item .sval{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:var(--ink);width:1.5em;text-align:right}
+.stat-item .sbar{flex:1;height:4px;border-radius:3px;background:var(--bar-bg);overflow:hidden}
+.stat-item .sbar i{display:block;height:100%;background:linear-gradient(90deg,#6C5BA6,#5E7FA8);border-radius:3px}
+
+/* ================= 侧栏：当前目标 / 条件 ================= */
+.obj-item{border-left:3px solid var(--purple);padding:3px 0 3px 8px;margin:6px 0}
+.obj-item:first-of-type{margin-top:2px}
+.obj-item.fate{border-color:var(--gold)}
+.obj-item.warn{border-color:var(--red)}
+.obj-k{font-family:var(--font-sans);font-size:10.5px;letter-spacing:.06em;color:#fff;background:var(--purple);padding:0 5px;border-radius:4px;margin-right:5px;line-height:16px;display:inline-block}
+.obj-item.fate .obj-k{background:#B58A2E}
+.obj-item.warn .obj-k{background:var(--red)}
+.obj-head{font-size:12.5px;line-height:1.5}
+.obj-head b{font-weight:700;color:var(--ink)}
+.obj-d{font-size:12px;color:var(--ink2);line-height:1.65;margin-top:1px;word-break:break-word}
+.obj-d b{color:var(--ink)}
+.key-badge{display:inline-block;font-family:var(--font-sans);font-size:10.5px;line-height:17px;padding:0 6px;border-radius:5px;color:#fff;background:linear-gradient(90deg,#C9A45C,#B58A2E);margin-left:4px;vertical-align:1px;white-space:nowrap}
+
+/* ================= 手机抽屉遮罩 & 关闭 ================= */
+#sideBackdrop{display:none}
+.side-close{display:none}
+
+@media (max-width:980px){
+  #sideBackdrop{display:block;position:fixed;inset:0;z-index:65;background:rgba(30,26,46,.42);backdrop-filter:blur(1px)}
+  #sideBackdrop.hidden{display:none!important}
+  .side-close{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:7px;border-radius:10px;border:1px solid var(--line);background:#F4EFE3;font-size:12.5px;color:var(--ink2);margin-bottom:2px}
+  #sidePanel.open{box-shadow:-12px 0 40px rgba(20,16,40,.3)}
+}
+
+/* ================= 手机适配 v2 ================= */
+html{-webkit-text-size-adjust:100%}
+@media (max-width:640px){
+  html,body{overflow-x:hidden}
+  #topBar{flex-wrap:wrap;row-gap:5px;padding:6px 8px 6px}
+  .tb-brand{font-size:15.5px;letter-spacing:.06em}
+  .tb-info{order:2;flex:1 1 auto;justify-content:flex-end;font-size:11px;gap:5px;overflow:visible}
+  .scene-badge{font-size:10.5px;padding:1px 7px}
+  .tb-btns{order:3;flex:0 0 100%;overflow-x:auto;justify-content:flex-start;gap:4px;padding:1px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tb-btns::-webkit-scrollbar{display:none}
+  .tb-btn{padding:5px 10px;font-size:12px;background:#F6F1E5;border:1px solid var(--line2);border-radius:999px;flex:none}
+  #gameLayout{padding:8px 10px 230px;gap:8px}
+  #story{max-width:none}
+  .narr{font-size:15px;line-height:1.85}
+  .dlg{font-size:15px}
+  .xp-title{font-size:14px;padding:6px 12px}
+  .xp-row{font-size:13.5px;padding:5px 12px}
+  .xp-note{padding:4px 12px}
+  .bar{padding:3px 12px}
+  .bar-label{width:3.8em;font-size:12px}
+  .user-msg{max-width:90%;font-size:14.5px}
+  .opt{padding:11px 11px;font-size:14px;border-radius:12px}
+  .opt-key{width:23px;height:23px}
+  .opts{gap:7px}
+  .chips{gap:5px;padding:3px 0 5px}
+  .chip{padding:5px 12px;font-size:12.5px}
+  #inputBox{font-size:16px;min-height:46px;padding:10px 12px}
+  #sendBtn{height:46px;padding:0 16px;font-size:14.5px;border-radius:14px}
+  #inputBar{padding:4px 10px calc(8px + env(safe-area-inset-bottom, 0px))}
+  .input-hint{display:none}
+  .modal{width:100%;max-height:92dvh;border-radius:18px 18px 0 0}
+  .modal-head{padding:12px 16px;font-size:16px}
+  .modal-body{padding:12px 14px calc(18px + env(safe-area-inset-bottom, 0px))}
+  #modalRoot{align-items:flex-end;padding:0}
+  #battleOverlay{padding:0;align-items:stretch}
+  .battle-card{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:none}
+  .bt-body{padding:8px 10px calc(12px + env(safe-area-inset-bottom, 0px));gap:6px}
+  .bt-log{max-height:110px;min-height:60px}
+  .bt-skills{gap:5px}
+  .bt-skill{padding:7px 9px;font-size:12px}
+  .bt-inputrow input{font-size:15px;padding:9px 10px}
+  .bt-inputrow button{padding:0 14px;font-size:14px}
+  .slotgrid{grid-template-columns:repeat(2,1fr)}
+  .sb-cols{grid-template-columns:1fr}
+  .mform .row2{grid-template-columns:1fr}
+  .intro-card{padding:18px 16px 12px;border-radius:16px}
+  .intro-nav{flex-wrap:wrap;gap:8px}
+  .mode-wrap h2{font-size:22px}
+  .title-wrap{padding:0 4px}
+  .menu .btn{padding:13px 18px}
+  .stat-grid{gap:3px 8px}
+  .bt-me{grid-template-columns:1fr}
+  .mtabs{gap:5px}
+  .mtab{padding:5px 11px;font-size:12.5px}
+}
+@media (max-width:400px){
+  .stat-item{font-size:11.5px}
+  .tb-btn{padding:5px 8px;font-size:11.5px}
+  .opt-txt{min-width:50%}
+}
+@media (hover:none) and (pointer:coarse){
+  .opt:active{transform:scale(.995)}
+  .btn:hover{transform:none}
+  .opt:hover:not(:disabled){transform:none}
+  .sk-item{padding:6px 0}
+}
+
 </style>
 </head>
 <body>
@@ -457,7 +557,9 @@ body[data-scene] #sceneTint{opacity:1}
   <div id="gameLayout">
     <main id="storyWrap"><div id="story"></div></main>
     <aside id="sidePanel">
+      <button class="side-close" id="sideClose" type="button">✕ 关闭状态栏</button>
       <div class="side-card" id="sideStatus"></div>
+      <div class="side-card hidden" id="sideObjective"></div>
       <div class="side-card">
         <div class="side-title"><span>出战技能</span><b id="sideSpellOpen">秘典 ›</b></div>
         <div id="sideSkills"></div>
@@ -468,6 +570,7 @@ body[data-scene] #sceneTint{opacity:1}
       </div>
     </aside>
   </div>
+  <div id="sideBackdrop" class="hidden"></div>
 
   <div id="inputBar">
     <div class="input-inner">
@@ -578,6 +681,7 @@ body[data-scene] #sceneTint{opacity:1}
 ◆人物|成长|姓名|环位·小阶|环修|一句话近况
 ◆人物|补偿|姓名|机缘说明
 ◆人物|登记|姓名|境界或身份|一句话近况     ◆人物|移除|姓名
+◆人物|小传|姓名|身份|小传(1~2句)|喜好|雷区|推荐（**任何有名字的角色首次登场时必须输出一次**；重要人物最后一栏写「推荐」（10 名可攻略 NPC、导师薇奥拉、卡西乌斯、玛格丽特·风铃、赫尔曼·金雀花、苍鳞、玄微子及主线强相关角色），普通角色省略；网页会据此弹出「人物小传」与关系选择并标注★推荐结识）
 ◆同伴|登记|姓名|身份|好感
 ◆情缘|晋升|角色|阶段|解锁内容
 ◆成就|解锁|id|名称|描述
@@ -901,6 +1005,38 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 · 已登记内容视同世界档案：不得遗忘、不得弱化、不得改名；玩家使用技能必须与登记一致。
 
 ================================================================
+【十三b · 答疑回合、关系选择、人物小传】
+================================================================
+■ 一、答疑回合（玩家问游戏规则/数值/设定/「我该怎么做」等问题，而不是在描述行动时）
+· 这是「答疑回合」：**不推进时间**、不输出 ◆旬末、不改变任何数值、不推进命途幕数。
+· 输出格式：
+  ◆时间|（当前时间，不变）
+  ◆旁白|……（逐行作答，每行一段；可多行）
+  （可选：◆面板|标题=答疑|主题=状态 + ◆行|… + ◆/面板）
+  ◆状态|（与上一回合完全相同的状态卡 8 行）
+· 回答必须完整、具体、不省略；可引用当前状态数值与规则条目。
+· **禁止把 ◆行 / ◆注 / ◆强调 / ◆键值 / ◆条 / ◆判定 写在 ◆面板 之外**（否则网页无法渲染会被丢弃）；不在面板里时一律用 ◆旁白。
+· 玩家问完，可给 1~2 个「继续游戏」的选项（回到原本的行动）。
+
+■ 二、关系选择（玩家在「人物小传」弹窗里选完关系后，会发来【关系选择】对 X：…）
+· 同样**不推进时间、不输出 ◆旬末**。
+· 用 2~4 句 ◆旁白 写出对方贴合性格的反应（若对方和你还不太熟，要写出「意外但不讨厌」）。
+· 好感变化：成为朋友 +3~6；发展成恋人 +3~6；保持距离/只是认识 不变或 −1。
+· 输出 ◆状态|好感=…（写全）；可给 1~2 个轻选项。
+· **任何角色都可以攻略**：包括 10 名特殊 NPC，也包括你现场创造的路人、店主、佣兵、学徒、敌人、异族。不得以「他不是特殊 NPC」为由拒绝。
+· 选择「朋友」的角色：后续走朋友线（同样涨好感，可触发挚友/生死之交剧情）；之后若玩家想改选恋人且好感 ≥60，允许。
+
+■ 三、人物小传
+· 玩家第一次遇到任何一个有名字的角色 → 当回合输出一次 ◆人物|小传|姓名|身份|小传(1~2 句：外在+一个让人记住的细节)|喜好|雷区|推荐（重要人物末栏写「推荐」，普通角色省略）。
+· 之后该角色再出现只输出 ◆人物|登记（近况），不重复小传。
+· 无名的路人不必小传；若玩家对其产生兴趣（反复互动/送礼/搭话），立刻为其起名并输出 ◆人物|小传。
+
+■ 四、朋友线与恋人线（详见注入的《羁绊系统》）
+· 朋友线：相识→朋友(40)→挚友(70)→生死之交(90+)；每个节点给 1~2 幕朋友剧情；同样涨好感。
+· 恋人线：共鸣/相识→心动(60，3 幕约会)→誓约(80，3 幕告白：接受/拒绝/暂缓)→魂契(100+)。
+· 非特殊 NPC 的告白场景请按对方身份现场设计（铁匠铺炉火边、码头栈桥、酒馆后巷、雨夜屋檐…）。
+
+================================================================
 【十四 · 行为红线（最终重申）】
 ================================================================
 1. 每回合只推 1 个事件节点，输出后立即停止，等待玩家。
@@ -912,7 +1048,7 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 7. 旬回合必须 10 天；不足则驳回（双轨），场景回合豁免。
 8. 战斗选项必须带引导标签；敌人面板必须含护盾/弱点/意图；每轮必有战术提示。
 9. 全性向；成人尺度按玩家选择推进；不得跳过略写亲密场景（玩家要求停下除外）。
-10. 只输出 ◆协议行；无 Markdown/LaTeX/emoji/星号/井号/代码块。
+10. 只输出 ◆协议行；无 Markdown/LaTeX/emoji/星号/井号/代码块；◆行/◆注/◆条/◆键值 等面板内标记只能写在 ◆面板 … ◆/面板 之间，否则一律用 ◆旁白；回答必须完整不省略。
 
 ================================================================
 【十五 · 格式示例（参照，数值随剧情）】
@@ -1364,6 +1500,53 @@ a_ending_silence｜静默之世｜达成结局「静默之世」
 a_death1｜第一次倒下｜首次陨落
 a_reburn｜回响重燃｜开启新周目
 · 解锁输出：◆成就|解锁|id|名称|描述</script>
+<script type="text/plain" id="p_bondPack">【羁绊系统 v1.0 · 朋友线 / 恋人线 / 任何角色都可攻略】
+适用于：所有有名字的角色——包括 10 名特殊 NPC，也包括 AI 现场创造的路人、店主、佣兵、学徒、敌人、异族等。
+
+■ 一、首次登场：人物小传
+· 玩家第一次遇到任何一个有名字的角色时，必须输出一次：
+  ◆人物|小传|姓名|身份|小传（1~2 句：外在 + 一个让人记住的细节）|喜好|雷区|推荐
+· **最后一栏「推荐」只给重要人物写**：10 名可攻略 NPC（艾琳·维尔、凯尔·灰语、希尔薇娅·诺、洛恩·烬鳞、缪缇·永夏、伽鲁德·深炉、云岫、诺亚、伊恩·圣子、「回声」）、导师与关键配角（薇奥拉·银环、卡西乌斯、玛格丽特·风铃、赫尔曼·金雀花、苍鳞、玄微子）、以及任何与主线/命途强相关的角色 → 写「推荐」；普通路人最后一栏留空不写。网页会据此标注「★ 推荐结识」。
+· 输出后网页会自动弹出「人物小传」面板，让玩家选择关系：希望成为朋友 / 希望发展成恋人 / 先保持距离 / 只是认识。
+· 没有名字的路人不用小传；但一旦玩家对其产生兴趣（主动搭话、送礼、多次互动），立刻为他起名并输出 ◆人物|小传，并按重要性决定是否写「推荐」。
+· 不得因为「他不是剧本里的特殊 NPC」而拒绝玩家的关系选择。
+
+■ 二、关系选择（玩家选完会发来【关系选择】）
+· 收到【关系选择】时：**不推进时间、不输出 ◆旬末、不改数值以外的任何东西**。
+· 用 2~4 句 ◆旁白 写出对方的反应（贴合性格与当前好感），并更新好感：
+   - 希望成为朋友：好感 +3~6，朋友线开启。
+   - 希望发展成恋人：好感 +3~6，攻略线开启（若当前好感 <20，先写对方「有点意外，但不讨厌」）。
+   - 保持距离 / 只是认识：好感不变或 −1，礼貌收场，不再主动推感情线。
+· 输出 ◆状态|好感=…（把所有已有人物的好感写全）。
+· 结尾可给 1~2 个轻量选项（例如「又随口聊了几句」/「回自己的事去了」）。
+
+■ 三、朋友线（同样涨好感）
+· 阶段：相识(0-39) → 朋友(40-69) → 挚友(70-89) → 生死之交(90-100+)。
+· 达到 40 / 70 / 90 时，各触发一段 1~2 幕的朋友剧情（可复用下方模板，按角色身份改写）。
+· 朋友线好感来源：并肩作战 +3~6、帮对方的忙 +3~6、送礼（对喜好）+2~8、一起吃喝/闲聊 +2~4、救命 +10~20；失信 −5~15。
+· 朋友剧情模板（可套用任意角色）：
+  ①并肩——和对方一起处理一件麻烦（讨债、护送、找东西、守夜）。
+  ②托付——对方把一件重要的东西/秘密交给你保管。
+  ③共饮——酒馆/茶馆/篝火边的一夜长谈，聊彼此的来历。
+  ④救命——对方遇险，你出手（或对方救你）。
+  ⑤旧事——交换一段过去：对方的伤口、旧仇、遗憾。
+  ⑥远行——对方要去某处，你送行，或结伴同行。
+· 挚友/生死之交可解锁：同伴入队、专属合击（同调咒式）、在主线中为你站队/挡刀。
+
+■ 四、攻略线（恋人线）
+· 阶段：相识(0-39) → 心动(60) → 誓约(80，告白) → 魂契(100+)。
+· 好感 60：触发 3 幕约会（逛街/夜市/图书馆/城堡露台/城墙看星/雨中屋檐/雪夜/古树之下/炉火边/圣堂花园/篝火——按角色身份地选）。
+· 好感 80：触发 3 幕专属告白场景——**为非特殊 NPC 也要现场设计一个有身份感的地点**（铁匠铺的炉火边、码头栈桥、酒馆后巷的月亮、关押他的牢房外、雨夜的屋檐下……）。
+· 好感 100：魂契终章 + 专属结局线。
+· 告白必须给玩家 接受 / 拒绝 / 暂缓 三个选项；接受 +15 好感；拒绝 −20 转朋友线。
+· 好感 60/80/100 的节点用 ◆选项|情缘 提示玩家「邀约 / 表白」也不可以自动替玩家发起。
+
+■ 五、通用规则
+· 玩家可能同时攻略多人；两人好感均 ≥60 时触发修罗场（吃醋、竞争、要求表态）。
+· 选择「朋友」的角色不会被封锁：玩家之后想改选恋人，只要好感 ≥60 且剧情合理，允许。
+· 任何好感变化都要写进 ◆状态|好感=…；新角色首次登记写 ◆人物|小传。
+· 非特殊 NPC 的好感、关系、专属剧情同样有效，不得忘记、不得弱化。
+</script>
 <script type="text/plain" id="p_fatePack">【命途剧本包 v1.0 · 35 个剧本】
 格式：每个剧本以 [编号|类型|触发条件|优先级] 开头，含关键地点/人物、4 幕（每幕 1 旬，带指引）、终幕抉择、专属奖励。
 触发条件只认：时间 / 季节 / 事件 / 拥有 / 前置 / 地点 / 状态（环位≥）/ 好感 / 回响≥；全部 4 幕走完即结算；战斗/情缘场景不占幕数。
@@ -1869,6 +2052,11 @@ const SCENE_TINT = {
 const MONTHS = ['萌月','花月','雨月','阳月','炎月','雷月','风月','果月','霜月','雪月','寒月','星月'];
 const SEASON_OF = ['春','春','春','夏','夏','夏','秋','秋','秋','冬','冬','冬'];
 const RING_ORDER = ['启环','一环','二环','三环','四环','五环','六环','七环','环神'];
+const KEY_NPCS = ['艾琳·维尔','凯尔·灰语','希尔薇娅·诺','洛恩·烬鳞','缪缇·永夏','伽鲁德·深炉','云岫','诺亚','伊恩·圣子','回声','薇奥拉·银环','卡西乌斯','玛格丽特·风铃','赫尔曼·金雀花','苍鳞','玄微子'];
+function isKeyNpc(name){
+  const n = String(name || '').replace(/[「」『』]/g, '');
+  return KEY_NPCS.some(k => n === k || n.indexOf(k) >= 0 || k.indexOf(n) >= 0);
+}
 
 function P(id){ const el = document.getElementById(id); return el ? el.textContent.trim() : ''; }
 
@@ -1991,6 +2179,9 @@ function parseStats(str){
 }
 
 /* ================= 解析 ================= */
+function cleanTxt(s){
+  return String(s == null ? '' : s).replace(/\*\*/g, '').replace(/__/g, '').replace(/^#{1,6}\s*/, '').replace(/`/g, '');
+}
 function parseReply(text){
   const out = {
     time:'', scene:'', narr:[], panels:[], options:[],
@@ -2005,14 +2196,14 @@ function parseReply(text){
   for (const raw0 of lines){
     const line = raw0.trim();
     if (!line) continue;
-    if (line[0] !== '◆'){ out.narr.push({ text: line }); continue; }
+    if (line[0] !== '◆'){ out.narr.push({ text: cleanTxt(line) }); continue; }
     const p = line.slice(1).split('|').map(s => s.trim());
     const t = p[0];
     switch (t){
       case '时间': out.time = p.slice(1).join('|'); break;
       case '场景': out.scene = p[1] || ''; break;
-      case '旁白': out.narr.push({ text: p.slice(1).join('|') }); break;
-      case '对白': out.narr.push({ dlg: true, who: p[1] || '', text: p.slice(2).join('|') }); break;
+      case '旁白': out.narr.push({ text: cleanTxt(p.slice(1).join('|')) }); break;
+      case '对白': out.narr.push({ dlg: true, who: cleanTxt(p[1] || ''), text: cleanTxt(p.slice(2).join('|')) }); break;
       case '面板': {
         cur = { title:'', theme:'', items:[] };
         p.slice(1).forEach(s => { const i = s.indexOf('='); if (i > 0) cur[s.slice(0, i)] = s.slice(i + 1); });
@@ -2020,7 +2211,9 @@ function parseReply(text){
       }
       case '/面板': cur = null; break;
       case '行': case '强调': case '注': case '源': case '判定': case '分隔': case '键值': case '条':
-        if (cur) cur.items.push({ t, p }); break;
+        if (cur) cur.items.push({ t, p });
+        else if (t !== '分隔') out.narr.push({ text: cleanTxt(p.slice(1).join(' · ')) });
+        break;
       case '选项': out.options.push({ tag: p[1] || '', text: p.slice(2).join('|') }); break;
       case '驳回': out.rejected = { title: p[1] || '时辰不足', reason: p[2] || '', hint: p[3] || '' }; break;
       case '旬末': { const o = {}; p.slice(1).forEach(s => { const i = s.indexOf('='); if (i > 0) o[s.slice(0, i)] = s.slice(i + 1); }); out.xunmo = o; break; }
@@ -2056,7 +2249,9 @@ function parseReply(text){
           else out.status[k] = v;
         });
         break;
-      default: break;
+      default:
+        if (p.slice(1).join('').trim()) out.narr.push({ text: cleanTxt(p.slice(1).join('｜')) });
+        break;
     }
   }
   return out;
@@ -2075,6 +2270,7 @@ function upsertNpc(name){
   name = String(name || '').trim(); if (!name) return null;
   let n = G.npcs.find(x => x.name === name) || G.npcs.find(x => x.name.startsWith(name) || name.startsWith(x.name));
   if (!n){ n = { name, fav:null }; G.npcs.push(n); }
+  if (isKeyNpc(n.name)) n.key = true;
   return n;
 }
 function applySpell(s){
@@ -2197,6 +2393,17 @@ function applyNpc(l){
   const t = l[0], act = l[1];
   if (t === '人物'){
     if (act === '登记'){ const n = upsertNpc(l[2]); if (!n) return; n.role = l[3] || n.role || ''; n.note = l[4] || n.note || ''; }
+    else if (act === '小传'){
+      const n = upsertNpc(l[2]); if (!n) return;
+      n.role = l[3] || n.role || '';
+      n.bio = l[4] || n.bio || '';
+      n.like = l[5] || n.like || '';
+      n.weak = l[6] || n.weak || '';
+      if (/推荐|重要/.test(l[7] || '') || isKeyNpc(n.name)) n.key = true;
+      const fresh = !n.relChosen && !n.met;
+      n.met = true;
+      if (fresh && !(G._newBios || []).some(x => x === n.name)) (G._newBios = G._newBios || []).push(n.name);
+    }
     else if (act === '成长'){ const n = upsertNpc(l[2]); if (!n) return; n.ring = l[3] || n.ring || ''; n.ringProg = parseFloat(l[4]) || 0; n.note = l[5] || n.note || ''; }
     else if (act === '补偿'){ const n = upsertNpc(l[2]); if (!n) return; n.note = '【机缘】' + (l[3] || ''); }
     else if (act === '移除'){ G.npcs = G.npcs.filter(x => x.name !== l[2]); }
@@ -2434,6 +2641,22 @@ function renderStatus(){
     for (const ch of String(p['源'])){ if (ch.trim()) r.appendChild(h('span', { class:'srcchip', style:'background:' + (SRC_COLORS[ch] || '#888') }, ch)); }
     box.appendChild(r);
   }
+  // 六维（才性/灵觉/意志/术力/迅捷/气运）
+  const stats = parseStats(p['属性'] || '');
+  const sKeys = Object.keys(stats);
+  if (sKeys.length){
+    const grid = h('div', { class:'stat-grid' });
+    sKeys.forEach(k => {
+      const s = stats[k];
+      const pct = s.n ? Math.max(0, Math.min(100, s.p / s.n * 100)) : 0;
+      grid.appendChild(h('div', { class:'stat-item', title: k + ' 熟练度 ' + s.p + '/' + s.n },
+        h('span', { class:'sname' }, k),
+        h('b', { class:'sval' }, String(s.v)),
+        h('span', { class:'sbar' }, h('i', { style:'width:' + pct.toFixed(0) + '%' }))
+      ));
+    });
+    box.appendChild(grid);
+  }
   const line = (k, v) => box.appendChild(h('div', { class:'st-line' }, h('span', {}, k), h('b', {}, v == null || v === '' ? '—' : String(v))));
   line('时间', p['时间'] || timeStr(G.time));
   line('旬数', p['旬数'] || ('第 ' + (G.xunCount || 0) + ' 旬'));
@@ -2485,7 +2708,41 @@ function updateTopBar(){
   $('#tbTime').textContent = p['时间'] || timeStr(G.time);
   $('#tbXun').textContent = p['旬数'] || ('第 ' + (G.xunCount || 0) + ' 旬');
 }
-function renderAllSide(){ renderStatus(); renderSkills(); renderFavs(); updateBadges(); updateTopBar(); }
+function renderAllSide(){ renderStatus(); renderObjectives(); renderSkills(); renderFavs(); updateBadges(); updateTopBar(); }
+function renderObjectives(){
+  const box = $('#sideObjective'); if (!box) return;
+  box.innerHTML = '';
+  const p = (G && G.player) || {};
+  const items = [];
+  if (G.fates && G.fates.active){
+    items.push({ k:'命途', t:(G.fates.active.name || '') + ' ' + (G.fates.active.act || ''), d:G.fates.active.guide || '', cls:'fate' });
+  }
+  ((G.quests && G.quests.active) || []).forEach(q => {
+    const d = [];
+    if (q.rec) d.push('建议 ' + q.rec);
+    if (q.place) d.push('地点 ' + q.place);
+    if (q.reward) d.push('奖励 ' + q.reward);
+    if (q.deadline != null) d.push('剩 ' + q.deadline + ' 旬');
+    items.push({ k:'任务', t:q.name + '（' + (q.progress || ('0/' + (q.dur || 1))) + '）', d:d.join(' · '), cls:'' });
+  });
+  if (p['主线'] && p['主线'] !== '无') items.push({ k:'主线', t:'', d:String(p['主线']), cls:'' });
+  const rr = parsePair(p['环修']);
+  if (rr && rr[1] && rr[0] >= rr[1]) items.push({ k:'可突破', t:'环修已满', d:'可尝试突破：小阶靠 意志 判定；大环位需 人道/地道/天道（渡环劫，可失败）', cls:'warn' });
+  const ec = parsePair(p['回响']);
+  if (ec && ec[1]){
+    const pct = ec[0] / ec[1] * 100;
+    if (pct >= 70) items.push({ k:'回响', t:ec[0] + '/' + ec[1], d:'回响 ≥70：逼近余响之劫。清响方式：收束（回原地/灵脉，1 旬）· 转嫁 · 遗忘 · 落定（≥60 渡过一次劫后）', cls:'warn' });
+  }
+  if (!items.length){ box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.appendChild(h('div', { class:'side-title' }, h('span', {}, '当前目标 · 条件')));
+  items.forEach(it => {
+    const d = h('div', { class:'obj-item' + (it.cls ? ' ' + it.cls : '') });
+    d.appendChild(h('div', { class:'obj-head' }, h('span', { class:'obj-k' }, it.k), it.t ? h('b', {}, it.t) : null));
+    if (it.d) d.appendChild(h('div', { class:'obj-d' }, it.d));
+    box.appendChild(d);
+  });
+}
 function setScene(type){
   if (!type) return;
   document.body.setAttribute('data-scene', type);
@@ -2496,6 +2753,12 @@ function setScene(type){
 function setBusyUI(on){
   const btn = $('#sendBtn'); if (btn){ btn.disabled = on; btn.textContent = on ? '推演…' : '发送'; }
   const box = $('#inputBox'); if (box) box.disabled = on;
+}
+function toggleSide(force){
+  const sp = $('#sidePanel'); if (!sp) return;
+  const open = force != null ? force : !sp.classList.contains('open');
+  sp.classList.toggle('open', open);
+  const bd = $('#sideBackdrop'); if (bd) bd.classList.toggle('hidden', !open);
 }
 
 /* ================= 战斗 Overlay ================= */
@@ -2615,6 +2878,7 @@ function sendBattle(text){
 /* ================= 弹窗 ================= */
 function openModal(title, content, opt){
   opt = opt || {};
+  const sp = $('#sidePanel'); if (sp && sp.classList.contains('open')) toggleSide(false);
   const root = $('#modalRoot');
   root.innerHTML = '';
   const modal = h('div', { class:'modal' + (opt.wide ? ' wide' : '') });
@@ -2799,19 +3063,77 @@ function openShop(){
 function openNPCs(){
   const wrap = h('div');
   if (!(G.npcs || []).length) wrap.appendChild(h('div', { class:'sub' }, '人物志还是空的。'));
+  else wrap.appendChild(h('div', { class:'sub', style:'font-size:12px;color:#7A7387;margin-bottom:6px' }, '每个遇到的人都可以选择：成为朋友，或发展成恋人。点卡片查看小传与关系。'));
   (G.npcs || []).forEach(n => {
-    const card = h('div', { class:'mcard' });
-    card.appendChild(h('div', { class:'top' }, h('span', { class:'nm' }, n.name), n.role ? h('span', { class:'pill' }, n.role) : null, n.ring ? h('span', { class:'pill y' }, n.ring) : null, n.rel ? h('span', { class:'pill' }, n.rel) : null));
+    const card = h('div', { class:'mcard', style:'cursor:pointer' });
+    card.appendChild(h('div', { class:'top' },
+      h('span', { class:'nm' }, n.name),
+      n.key ? h('span', { class:'key-badge' }, '★ 推荐结识') : null,
+      n.role ? h('span', { class:'pill' }, n.role) : null,
+      n.ring ? h('span', { class:'pill y' }, n.ring) : null,
+      h('span', { class:'pill' + (n.rel ? (n.rel.indexOf('恋') >= 0 ? ' r' : (n.rel === '朋友' || n.rel === '挚友' || n.rel === '生死之交' ? ' g' : '')) : '') }, n.rel || '关系未选择')
+    ));
     const meta = h('div', { class:'meta' });
     if (n.ringProg != null) meta.appendChild(h('span', {}, '环修 ', h('b', {}, n.ringProg)));
     if (n.loc) meta.appendChild(h('span', {}, '位置 ', h('b', {}, n.loc)));
+    if (n.fav != null) meta.appendChild(h('span', {}, '好感 ', h('b', {}, n.fav)));
     card.appendChild(meta);
     if (n.fav != null){ const b = barEl('好感', n.fav, 100, '好感'); b.style.padding = '2px 0'; card.appendChild(b); }
-    if (n.note) card.appendChild(h('div', { class:'desc' }, n.note));
+    if (n.bio) card.appendChild(h('div', { class:'desc' }, n.bio));
     if (n.like) card.appendChild(h('div', { class:'desc' }, '喜好：' + n.like + (n.weak ? ' ｜ 雷区：' + n.weak : '')));
+    if (n.note) card.appendChild(h('div', { class:'desc' }, n.note));
+    card.addEventListener('click', () => openNpcBio(n.name));
     wrap.appendChild(card);
   });
-  openModal('人物志', wrap, { type:'npc' });
+  openModal('人物志', wrap, { type:'npc', wide:true });
+}
+function openNpcBio(name){
+  const n = (G.npcs || []).find(x => x.name === name) || { name };
+  const wrap = h('div');
+  const card = h('div', { class:'mcard' });
+  card.appendChild(h('div', { class:'top' },
+    h('span', { class:'nm', style:'font-size:18px' }, n.name),
+    n.key ? h('span', { class:'key-badge' }, '★ 推荐结识') : null,
+    n.role ? h('span', { class:'pill' }, n.role) : null,
+    n.ring ? h('span', { class:'pill y' }, n.ring) : null));
+  if (n.key) card.appendChild(h('div', { class:'desc', style:'color:#8E6A22;font-size:12px' }, '重要人物 · 推荐结识（与主线 / 可攻略 / 导师相关）'));
+  if (n.fav != null){ const b = barEl('好感', n.fav, 100, '好感'); b.style.padding = '4px 0'; card.appendChild(b); }
+  if (n.bio) card.appendChild(h('p', { class:'desc', style:'font-size:13.5px;line-height:1.85;color:#2F2A3A' }, '「' + n.bio + '」'));
+  const meta = h('div', { class:'meta' });
+  if (n.like) meta.appendChild(h('span', {}, '喜好 ', h('b', {}, n.like)));
+  if (n.weak) meta.appendChild(h('span', {}, '雷区 ', h('b', {}, n.weak)));
+  if (n.loc) meta.appendChild(h('span', {}, '位置 ', h('b', {}, n.loc)));
+  if (meta.childNodes.length) card.appendChild(meta);
+  if (n.note) card.appendChild(h('div', { class:'desc' }, n.note));
+  wrap.appendChild(card);
+  wrap.appendChild(h('div', { class:'sub', style:'font-size:12.5px;color:#7A7387;margin:6px 0 6px' },
+    '你与 ' + n.name + ' 的关系：' + (n.rel || '尚未选择') + '。这个选择决定接下来的剧情线——朋友与恋人都能在互动中增加好感，任何角色都可以攻略。'));
+  const opts = [
+    ['朋友', '希望成为朋友', '友情线：同样涨好感，解锁朋友剧情', 'g'],
+    ['恋人', '希望发展成恋人', '攻略线：心动(60) → 誓约(80) → 魂契(100+)', 'r'],
+    ['保持距离', '先保持距离', '礼敬而远之，好感不再主动增长', ''],
+    ['只是认识', '只是认识', '普通熟识，不开专属线', '']
+  ];
+  const box = h('div', { class:'opts' });
+  opts.forEach(([key, label, tip, cls], i) => {
+    const b = h('button', { class:'opt', type:'button' },
+      h('span', { class:'opt-key' }, String.fromCharCode(65 + i)),
+      h('span', { class:'opt-txt' }, h('b', {}, label), h('div', { class:'desc', style:'font-size:11.5px;color:#7A7387' }, tip)),
+      n.rel === key ? h('span', { class:'pill ' + cls }, '当前') : null);
+    b.addEventListener('click', () => chooseRelation(n.name, key));
+    box.appendChild(b);
+  });
+  wrap.appendChild(box);
+  openModal('人物小传 · ' + n.name, wrap, { type:'bio', wide:true });
+}
+function chooseRelation(name, rel){
+  const n = upsertNpc(name); if (!n) return;
+  n.rel = rel; n.relChosen = true; n.met = true;
+  closeModal();
+  const msg = (rel === '恋人') ? `【关系选择】对 ${name}：希望发展成恋人`
+    : (rel === '朋友') ? `【关系选择】对 ${name}：希望成为朋友`
+    : `【关系选择】对 ${name}：${rel}`;
+  sendInput(msg);
 }
 function recTitle(g){
   if (!g) return '';
@@ -2916,12 +3238,14 @@ function openSettings(){
 function openHelp(){
   const wrap = h('div', { class:'help-sec' });
   const sections = [
-    ['世界与背景', '世界艾瑟瑞恩，回响历 321 年。大裂响后七神陨落、神血化魔素，魔法散落人间，也留下了「回响」。每一次施法都会累加回响（0~100），满 100 会触发「余响之劫」。千年一轮的「大回响」提前现兆——学院想保留魔法，圣堂想归还魔素，王室想成为新神。'],
-    ['玩法 · 一旬十日', '一回合 = 一旬 = 10 天。你的输入是「本旬主行动」；不足 10 天会收到「时辰不足」提醒（可一键补足或自行补足，不推进时间、不改数值）。战斗与情缘是「场景回合」，不推进历法、不受 10 天限制。选项只是快捷方式，你随时可以自由输入。'],
+    ['世界与背景', '世界艾瑟瑞恩，大陆瑟兰，纪年回响历，开局 321 年·春。原初之响诞生七神与七枚原符；回响历 0 年「大裂响」七神陨落、神血化魔素，魔法散落人间，也带来了「回响」。千年一轮的「大回响」提前现兆（约 322 年）：学院想保留魔法，圣堂想归还魔素，王室想成为新神；四枚原符《响》《名》《门》《归》，你持有《响》残片。'],
+    ['回响 · 债与燃料', '每次施法累加回响（0~100）：凡+1 / 灵+2 / 秘+4 / 禁+8 / 神+15；首次自创 +5；禁源或失控 ×2。满 100 在下个旬末触发「余响之劫」（追响者、咒式被复刻成魔物、心魔回放、法术脱手、猎响人锁定）。回响 ≥60 解锁「余响权柄」（威力 +20~50% 的禁忌招），也是突破高环与隐藏剧情的钥匙。清账四法：收束（回原地/灵脉，1 旬 −20~50）/ 转嫁（业力+）/ 遗忘（抹一段记忆，永久删去对应人事物）/ 落定（≥60 且渡过一次劫后养成使魔或咒装）。侧栏「当前目标·条件」会在回响 ≥70 时提醒。'],
+    ['玩法 · 一旬十日', '一回合 = 一旬 = 10 天。你的输入是「本旬主行动」；不足 10 天会收到「时辰不足」提醒（可一键补足或自行补足，不推进时间、不改数值）。战斗与情缘是「场景回合」，不推进历法、不受 10 天限制。选项只是快捷方式，你随时可以自由输入。问规则/数值/设定属于「答疑回合」：AI 完整作答且不推进时间。'],
     ['战斗 · 咒式与法环', '回合制：每轮按迅捷排序。三资源：气血/咒力/神念，回响在战斗中累加。敌人有护盾层数：用弱点属性命中削 1 层 → 破防（1 轮不能动、受伤 ×1.5）。相克：焰→森→岩→雷→霜→焰，光⇄影。阶位压制：低 1 环伤害 ×0.4、对方减伤 60%。每个战斗选项都带标注：〔克制〕〔破盾-1〕〔施加：冻结〕〔命中95%〕〔预计伤害≈96〕〔咒力-25〕。'],
     ['咒式 · 秘典 · 8 槽', '咒式 = 源（焰霜雷岩森影光 + 禁源 虚时心死）+ 形（矢盾域链印兽身眼门）+ 理（爆追缚穿封愈唤蚀镜陨盟）。内置 90 个参考咒式（凡 21 / 灵 32 / 秘 24 / 禁 10 / 神 3）。获取渠道：课程/图书馆/导师/卷轴/残页/观摩/自创(二环起)/血脉/奖励/顿悟。出战槽最多 8 个（启环4→四环起8），非战斗可随时在「秘典」里装卸。品阶：凡/灵/秘/禁/神；熟练度：初窥→熟练→精通→大师→宗师。'],
     ['成长 · 属性 · 环位', '六维：才性/灵觉/意志/术力/迅捷/气运，各有熟练度（0~100，满则 +1）。研习指定属性 1 旬 +20 熟练度；气运靠奇遇。环修来源：研习×2、课程、战斗、事件；环位越高越慢。大环位突破：人道/地道/天道（渡环劫），可失败。回响处理：收束/转嫁/遗忘/落定。'],
     ['任务 · 商店 · 组织', '组织按时期/环位/事件解锁（学院→公会→商会/圣堂/法师塔/余烬会/稷下灵台/「来客」）。内置 40 条任务模板（按组织/星级/耗时/报酬）；任务卡含难度★、建议强度、耗时（旬）、期限、奖励、失败惩罚，同时最多 3 个。商店每 3 旬刷新，可用灵金/贡献点买咒式卷轴、咒物、药剂、材料。'],
+    ['人物小传 · 关系选择', '第一次遇到任何有名字的角色，网页会弹出人物小传，让你选择：希望成为朋友 / 希望发展成恋人 / 先保持距离 / 只是认识。朋友线与恋人线都会涨好感——朋友线可到「挚友」「生死之交」并解锁朋友剧情；恋人线为 心动(60) → 誓约(80 告白) → 魂契(100+)。任何角色都可以攻略（包括非特殊 NPC）。人物志里点卡片可随时再看小传与关系。'],
     ['情缘 · 全性向', '好感 0~100：陌生→相识→知己(40)→暧昧(60)→誓约(80)→魂契(100+)。玩家性别自定，攻略不分性别。内置 10 名 NPC 完整人物卡。≥60 触发约会（逛街/夜市/城堡露台…），≥80 触发专属告白场景（艾琳-城堡露台、凯尔-钟楼顶…），≥100 魂契。成人尺度默认开启：亲密场景 4 幕完整描写（敏感词用拼音/首字母替换，不略写），每幕可随时「停下」。'],
     ['命途 · 结局 · 成就', '命途模式下内置 35 个命途剧本（主线 8 / 角色 10 / 世界 10 / 隐藏 7），每个 4 幕、带指引与专属奖励，触发只认时间/事件/前置/好感/环位/回响等，绝不用回合数。12 个结局（登神/新回响纪元/静默之世/环主之王/静默圣徒/余烬之主/龙之友/归乡/隐者黄昏/魂契/空壳/坠落）与 46 个成就。'],
     ['NPC 也会成长', '每 3 旬（月末旬）世界会成长一次：NPC 会涨环修、突破、变化。关键 NPC 掉队 ≥1 环会触发「机缘补偿」，不会和主角产生强度断层。'],
@@ -2947,9 +3271,10 @@ function openStatusModal(){
   rows.forEach(k => {
     wrap.appendChild(h('div', { class:'mrow' }, h('span', { class:'grow' }, h('b', {}, k), '：' + p[k])));
   });
-  if (G.stats && Object.keys(G.stats).length){
-    wrap.appendChild(h('h3', { style:'font-size:14px' }, '六维熟练度'));
-    Object.keys(G.stats).forEach(k => { const s = G.stats[k]; wrap.appendChild(barEl(k + ' ' + s.v, s.p, s.n, '环修')); });
+  const st = parseStats(p['属性'] || '');
+  if (Object.keys(st).length){
+    wrap.appendChild(h('h3', { style:'font-size:14px' }, '六维熟练度（满 100 升 1 点；上限 = 20 + 环位×3）'));
+    Object.keys(st).forEach(k => { const s = st[k]; wrap.appendChild(barEl(k + ' ' + s.v, s.p, s.n, '环修')); });
   }
   openModal('状态卡（详情）', wrap, { type:'status', wide:true });
 }
@@ -3041,7 +3366,7 @@ function buildContext(){
   L.push(`【装备】${G.equip.main} · ${G.equip.off} · ${G.equip.acc1} · ${G.equip.acc2}`);
   if (G.fates.active) L.push(`【命途】${G.fates.active.name} ${G.fates.active.act}｜指引：${G.fates.active.guide || '—'}`);
   if (G.quests.active.length) L.push('【进行中任务】' + G.quests.active.map(q => `${q.name} 第${q.progress || ('0/' + (q.dur || 1))}旬（剩${q.deadline != null ? q.deadline : '—'}旬）`).join(' ｜ '));
-  if (G.npcs.length) L.push('【NPC 近况】' + G.npcs.map(n => `${n.name}${n.ring ? ' ' + n.ring : ''}${n.ringProg != null ? ' 环修' + n.ringProg : ''}${n.fav != null ? ' 好感' + n.fav : ''}${n.loc ? ' ' + n.loc : ''}`).join(' ｜ '));
+  if (G.npcs.length) L.push('【NPC 近况】' + G.npcs.map(n => `${n.name}${n.rel ? '[' + n.rel + ']' : ''}${n.ring ? ' ' + n.ring : ''}${n.ringProg != null ? ' 环修' + n.ringProg : ''}${n.fav != null ? ' 好感' + n.fav : ''}${n.loc ? ' ' + n.loc : ''}`).join(' ｜ '));
   L.push('【可用组织】' + (p['学派'] || '').toString().split(/[·\/]/)[0] + '（' + (p['学派'] || '未入学') + '）；其余组织需满足解锁条件后按剧情加入');
   return L.join('\n');
 }
@@ -3057,6 +3382,7 @@ function buildMessages(){
   const spellPack = P('p_spellPack'); if (spellPack) m.push({ role:'system', content: spellPack });
   const questPack = P('p_questPack'); if (questPack) m.push({ role:'system', content: questPack });
   const endPack = P('p_endPack'); if (endPack) m.push({ role:'system', content: endPack });
+  const bondPack = P('p_bondPack'); if (bondPack) m.push({ role:'system', content: bondPack });
   if (G.mode === 'sys') m.push({ role:'system', content: P('p_sysModePrompt') });
   if (G.mode === 'fate'){
     m.push({ role:'system', content: P('p_fateModePrompt') });
@@ -3092,6 +3418,7 @@ async function mockAI(messages, opt){
 ◆/面板
 ◆选项|平和|走进学院大门
 ◆选项|机缘|先绕去灰塔看看
+◆人物|小传|艾琳·维尔|学院首席|银环学院首席，银白长发，剑鞘空着；话少，却把每张脸都记得很清。|清茶、剑谱|被同情
 ◆旬末|环修=+2|回响=0|寿元=-10天|灵金=0|异常=无|事件=无
 ◆状态|姓名=清微|性别=男|年龄=18|称号=新生|环位=启环·初期|环修=2/100|学派=银环学院·新生
 ◆状态|属性=才性12(0/100) 灵觉13(0/100) 意志10(0/100) 术力11(0/100) 迅捷9(0/100) 气运12(0/100)|魅力=清秀|血脉=凡体|源=霜
@@ -3168,8 +3495,21 @@ async function runTurn(){
     const parsed = parseReply(reply);
     applyParsed(parsed);
     G.history.push({ role:'assistant', content: reply });
-    renderParsed(parsed, { options: true });
+    try { renderParsed(parsed, { options: true }); }
+    catch (re){
+      // 渲染失败兜底：把原文逐行显示出来，绝不吞字
+      const pre = h('div', { class:'err-card' }, h('b', {}, '（渲染异常，已按原文显示）'), h('pre', { style:'white-space:pre-wrap;font-size:12px' }, reply));
+      $('#story').appendChild(pre); scrollBottom();
+    }
+    if (!(parsed.narr || []).length && !(parsed.panels || []).length && !(parsed.options || []).length && !parsed.rejected && !(parsed.fate || []).length && !parsed.xunmo && !(parsed.battleLines || []).length && reply.trim()){
+      $('#story').appendChild(h('p', { class:'narr' }, cleanTxt(reply)));
+      scrollBottom();
+    }
     handleBattle(parsed, {});
+    if ((G._newBios || []).length){
+      const nm = G._newBios.shift(); G._newBios = [];
+      if (nm) setTimeout(() => openNpcBio(nm), 150);
+    }
     if (parsed.rejected){
       const ib = $('#inputBox');
       ib.value = lastUserText || '';
@@ -3241,28 +3581,64 @@ async function sendInput(text, opt){
 /* ================= 界面流程 ================= */
 const INTRO_PAGES = [
   { k:'世界', t:'大裂响与余响', html:`
-    <p>回响历 0 年，七神陨落，神血化作<em>魔素</em>。魔法散落人间，成了每个人的天赋，也成了每个人的债。</p>
-    <p>你每一次施法，都会在世界上留下<em>回响</em>。回响满 100，世界就来收账。</p>
-    <p>千年一轮的「<em>大回响</em>」提前现出征兆：学院要保留魔法，圣堂要归还魔素，王室想成为新神。而你手里，有一枚原符残片。</p>
-    <p>你是新晋施法者，从点亮第一条法环开始。</p>` },
+    <p>世界叫 <em>艾瑟瑞恩</em>，大陆叫 <em>瑟兰</em>，纪年叫 <em>回响历</em>。现在是回响历 321 年 · 春。</p>
+    <p>很久以前，世界由一声「原初之响」诞生，七位原初回响者各持一枚<em>原符</em>、各掌一种源（焰 / 霜 / 雷 / 岩 / 森 / 影 / 光）。</p>
+    <p><em>回响历 0 年 · 大裂响</em>：七神一夜陨落，神血化作<em>魔素</em>，魔法散落人间——从此人人可修魔法，也从此有了「<em>回响</em>」。</p>
+    <p>千年一轮的「<em>大回响</em>」比预言提早了：魔素潮汐外溢、旧神遗迹重启、渡劫事故频发。学院要保留魔法，圣堂要归还魔素，王室想成为新神。你手里有一枚《响》的原符残片。</p>
+    <p>你是刚点亮第一条法环的新人。七个区域按危险分级：<em>银环城（启环~三环）</em> → 永夏林海 → 永霜回廊 → 烬海群岛 → 暮雾沼泽 → 天穹残响 → 地脉深井。低对手一环，你的伤害会被压到 ×0.4。</p>`, },
+  { k:'回响', t:'回响 · 世界的账本', html:`
+    <p><em>回响是什么？</em> 你每施一次法，就会在世界上留下一点「咒痕」——这就是回响（0~100）。它既是你的<em>债</em>，也是你的<em>燃料</em>。</p>
+    <p><em>怎么涨：</em>凡咒 +1 · 灵咒 +2 · 秘咒 +4 · 禁咒 +8 · 神咒 +15；首次自创 +5；用禁源或情绪失控 ×2。</p>
+    <p><em>涨满会怎样：</em>回响满 100，下个旬末触发「<em>余响之劫</em>」——追响者嗅到你、你的咒式被世界复刻成魔物、最想删掉的一天被回放、法术脱手、圣堂的猎响人找上门。</p>
+    <p><em>回响有什么用处：</em>① 回响 ≥60 解锁「<em>余响权柄</em>」——能放威力 +20~50% 的禁忌招；② 是突破高环位的钥匙；③ 很多禁地、隐藏剧情（如「另一个你」）与回响挂钩。回响越高越强，也越容易被追。</p>
+    <p><em>怎么清账：</em>① <em>收束</em>（回施法地或灵脉节点做仪式，1 旬，−20~50）② <em>转嫁</em>（转给物品 / 他人 / 敌人，但要背业力）③ <em>遗忘</em>（抹掉自己一段记忆换清响——会真的删掉对应的人 / 能力 / 线索）④ <em>落定</em>（回响 ≥60 且渡过一次余响之劫，可养成使魔或咒装）。</p>
+    <p>注意：「<em>余响之劫</em>」是被动反噬；「<em>环劫</em>」是你主动突破大环位时要渡的劫——两回事。</p>`, },
   { k:'玩法', t:'一旬十日', html:`
-    <p><em>一回合 = 一旬 = 10 天</em>。你输入的是一旬的「主行动」。</p>
-    <p>如果输入的事不足 10 天（比如「买一瓶药」「说一句话」），会收到「<em>时辰不足</em>」提醒：可以点一键补足，也可以自行输入剩下的安排。战斗、情缘属于「场景回合」，不推进历法，不受 10 天限制。</p>
-    <p>面板里的选项只是快捷方式，你可以在输入框里自由输入任何行动。</p>` },
-  { k:'战斗', t:'咒式与法环', html:`
-    <p>战斗是回合制：每轮按<em>迅捷</em>排序，每人行动一次。三资源：<em>气血 · 咒力 · 神念</em>；施法还会累加<em>回响</em>。</p>
-    <p>敌人有<em>护盾层数</em>：用它的弱点属性命中就会削 1 层，削到 0 触发「<em>破防</em>」——1 轮不能动、受伤 ×1.5。</p>
-    <p>元素相克：焰→森→岩→雷→霜→焰；光⇄影。阶位压制：低对手 1 环，你的伤害 ×0.4、对方减伤 60%。</p>
-    <p>每个战斗选项都带标注：<em>〔克制〕〔破盾-1〕〔施加：冻结〕〔命中95%〕〔预计伤害≈96〕〔咒力-25〕</em>，照着标签出招就能打出配合。</p>` },
-  { k:'成长', t:'环位与咒式', html:`
-    <p>九阶环位：启环 → 一环·术士 → 二环·咒师 → 三环·法师 → 四环·大法师 → 五环·奥法师 → 六环·环主 → 七环·半神 → 环神。每一环有 4 小阶，寿元在倒计时。</p>
-    <p>咒式 = <em>源 · 形 · 理</em>：焰霜雷岩森影光 + 禁源；矢盾域链印兽身眼门；爆追缚穿封愈唤蚀镜陨盟。最多 <em>8 个出战槽</em>，熟练度从初窥到宗师。</p>
-    <p>回响有四种处理方式：收束 / 转嫁 / 遗忘 / 落定。六维靠熟练度成长；任务按旬计时；商店每 3 旬刷新；NPC 也会成长。</p>` },
-  { k:'界面', t:'怎么玩', html:`
-    <p>顶栏：任务 / 商店 / 背包 / 秘典 / 人物 / 存档 / 设置 / 帮助。</p>
-    <p>侧栏：状态卡、出战技能、好感。手机上点顶栏「状态」打开。</p>
-    <p>底部：快捷指令 + 输入框（回车发送）。</p>
-    <p>游戏里随时点「帮助」可以再看这份说明；每回合末尾的状态卡会被自动记下，方便你随时回看。</p>` }
+    <p><em>一回合 = 一旬 = 10 天</em>（1 月 3 旬，1 年 36 旬）。你输入的是一旬的「主行动」。</p>
+    <p>如果输入的事不足 10 天（比如「买一瓶药」「说一句话」），会收到「<em>时辰不足</em>」提醒：可以点一键补足，也可以自行输入剩下的 9 天安排（如「研习 5 天 + 打探 4 天」）。驳回不推进时间、不改数值。</p>
+    <p><em>场景回合</em>：战斗、情缘是「场景回合」，不推进历法、不受 10 天限制，结束回到当前旬。</p>
+    <p><em>自由输入</em>：面板选项只是快捷方式，你可以输入任何行动；涉及概率的事由系统掷 1d100 公开判定。</p>
+    <p><em>问问题</em>：可以随时问规则 / 数值 / 设定，AI 会完整作答且不推进时间。</p>
+    <p>寿元在倒计时（每旬 −10 天）；每回合末尾的状态卡会被自动记下。</p>`, },
+  { k:'战斗', t:'回合制战斗', html:`
+    <p>每轮按<em>迅捷</em>排序行动。三资源：<em>气血 · 咒力 · 神念</em>；施法还会累加回响。</p>
+    <p><em>10 种行动：</em>施咒 / 自创咒式（回响 ×2）/ 咏唱（蓄力，威力 ×2.5，可被打断）/ 咒盾或闪避 / 用物（药剂、卷轴）/ 召唤·同伴指令 / 观察（下击必暴 + 揭示弱点）/ 交涉 / 遁走 / 余响权柄（回响 ≥60）。</p>
+    <p><em>破防：</em>敌人有护盾层数——用它的<em>弱点属性</em>命中就削 1 层，削到 0 → 破防（1 轮不能动、受伤 ×1.5、可追击）。弱点一开始显示「？？？」，要靠「观察」或用属性试出来。</p>
+    <p><em>相克：</em>焰→森→岩→雷→霜→焰（×1.3 / ×0.8）；光⇄影互克；同源 ×0.5 并回咒力。</p>
+    <p><em>阶位压制：</em>低对手 1 环 → 你的伤害 ×0.4、对方减伤 60%；低 2 环 → 几乎打不动，可能被秒。战前会给「胜算评级」。</p>
+    <p><em>引导标注：</em>每个战斗选项都带标签——<em>〔克制·光×1.3〕〔破盾-1〕〔施加：冻结1轮〕〔命中95%〕〔预计伤害≈96〕〔咒力-25〕</em>；每轮还有一句战术提示。照着标签出招就能打出配合。</p>
+    <p>新手前 3 场战斗有保护（不会直接陨落）；失败会重伤 / 被俘，战前「九死一生」的敌人别硬碰。</p>`, },
+  { k:'成长', t:'环位 · 咒式 · 属性', html:`
+    <p><em>九阶环位：</em>启环 → 一环·术士 → 二环·咒师 → 三环·法师 → 四环·大法师 → 五环·奥法师 → 六环·环主 → 七环·半神 → 环神。每环 4 小阶；寿元 90 → ∞。</p>
+    <p><em>环修：</em>研习（×2）、学院课程、战斗、事件；环位越高越慢。小阶满了可突破；大环位三选一：人道（魔核药剂）/ 地道（天材地宝）/ 天道（原符 + 渡环劫，加成最高）。失败会重伤、跌阶甚至陨落。</p>
+    <p><em>六维：</em>才性 / 灵觉 / 意志 / 术力 / 迅捷 / 气运。各有熟练度，满 100 升 1 点；研习对应属性 1 旬 +20；气运只能靠奇遇。上限 = 20 + 环位×3。</p>
+    <p><em>咒式：</em>源（焰霜雷岩森影光 + 禁源 虚时心死）· 形（矢盾域链印兽身眼门）· 理（爆追缚穿封愈唤蚀镜陨盟）。内置 <em>90 个参考咒式</em>；品阶 凡/灵/秘/禁/神；熟练度 初窥→熟练→精通→大师→宗师。</p>
+    <p><em>获取：</em>课程 / 图书馆 / 导师 / 卷轴 / 残页拼合 / 观摩偷学 / 自创（二环起）/ 血脉 / 奖励 / 顿悟。可签「<em>咒约</em>」自加限制换威力；三环可开「法域」。</p>
+    <p><em>出战槽最多 8 个</em>（启环 4 → 四环起 8），非战斗时在「秘典」里随时换。背包 20 格起，每环 +4 格；装备 4 槽。</p>`, },
+  { k:'任务', t:'任务 · 商店 · 组织', html:`
+    <p><em>组织按时期解锁：</em>银环学院（完成启环）→ 风铃公会（一环 + 登记）→ 金雀花商会 / 静默圣堂 / 王都法师塔 / 余烬会 / 稷下灵台 / 「来客」。每个组织有等级、贡献点、专属任务与商店。</p>
+    <p><em>任务（40 条模板）：</em>每张任务卡写明 难度★、<em>建议强度</em>（如「二环·咒师」）、<em>耗时 X 旬</em>、期限、地点、奖励、失败惩罚。同时最多 3 个；每旬推进，超时会失败。</p>
+    <p><em>商店：</em>咒式卷轴、咒物、药剂、材料、情报；可用灵金或贡献点；<em>每 3 旬刷新</em>（月初始旬），黑市有禁术与风险货。</p>
+    <p><em>NPC 也会成长：</em>每 3 旬世界成长一次；关键角色掉队 ≥1 环会触发「机缘补偿」，不会与主角产生强度断层。</p>
+    <p><em>命途 / 结局：</em>命途模式下 35 个剧本按 时间 / 事件 / 前置 / 好感 / 环位 触发（不用回合数），每个固定 4 幕、带指引；12 个结局 + 46 个成就。</p>`, },
+  { k:'羁绊', t:'人物 · 羁绊与情缘', html:`
+    <p><em>人物小传：</em>你第一次遇到任何有名字的角色，都会弹出「人物小传」——身份、小传、喜好、雷区、好感条。重要人物会标注 <em>★ 推荐结识</em>。底部四个选项：<em>希望成为朋友 / 希望发展成恋人 / 先保持距离 / 只是认识</em>。人物志里点卡片可随时重看与改主意。</p>
+    <p><em>朋友线：</em>相识 → <em>朋友(40)</em> → <em>挚友(70)</em> → <em>生死之交(90+)</em>。互动同样涨好感（并肩、帮忙、送礼、共饮、救命）。朋友剧情有 6 类：并肩 / 托付 / 共饮 / 救命 / 旧事 / 远行。挚友可入队、解锁同调咒式、在主线为你站队。</p>
+    <p><em>恋人线：</em>心动(60) → 3 幕约会（逛街 / 夜市 / 城堡露台 / 城墙看星 / 雨夜…）→ 誓约(80) → 3 幕专属告白（接受 / 拒绝 / 暂缓）→ 魂契(100+) → 专属结局线。</p>
+    <p><em>任何角色都可以攻略</em>——包括 10 名特殊 NPC，也包括 AI 现场生成的路人、店主、佣兵。好感上涨看喜好与事件；失信、伤害其亲友、立场冲突会掉好感；同时攻略多人可能触发修罗场。</p>
+    <p><em>全性向</em>：玩家性别自定，攻略不分性别；也可只走友谊 / 师徒 / 结义 / 宿敌 / 契约。</p>
+    <p><em>尺度</em>：默认成人档；亲密场景 4 幕（铺垫 → 前戏 → 结合 → 余韵）完整描写、不略写，敏感词用拼音 / 首字母；每幕都能选择「停下」；设置里可改全年龄 / R15。</p>`, },
+  { k:'界面', t:'界面 · 怎么玩', html:`
+    <p><em>顶栏：</em>状态 · 任务 · 商店 · 背包 · 秘典 · 人物 · 存档 · 设置 · 帮助。</p>
+    <p><em>侧栏：</em>
+      ① 状态卡（姓名 / 环位 / 气血·咒力·神念·回响·寿元·环修 / <em>六维</em> / 时间 · 地点 · 灵金 · 背包 · 秘典）；
+      ② <em>当前目标 · 条件</em>（命途第几幕与指引、任务要求与剩余期限、主线、可突破提醒、回响 ≥70 警告）；
+      ③ 出战技能；
+      ④ 好感。</p>
+    <p>手机上点顶栏「状态」打开侧栏抽屉，点遮罩或「关闭」收起；弹窗是底部抽屉样式。</p>
+    <p><em>底部：</em>快捷指令（研习 / 探索 / 赶路 / 休整 / 打听 / 突破 / 秘典 / 背包 / 任务 / 商店 / 关系 / 存档 / 帮助）+ 输入框（回车发送）。</p>
+    <p><em>人物志：</em>点任意卡片看小传、关系、好感，重新选择关系。</p>
+    <p>随时点「帮助」可回看这份说明与完整规则速查。存档自动保存在本机浏览器；「存档」里可手动存 3 槽、导出 / 导入 JSON。</p>`, }
 ];
 let introIdx = 0;
 function showScreen(name){
@@ -3376,7 +3752,9 @@ function bindUi(){
   $$('.mode-card').forEach(c => c.addEventListener('click', () => startGame(c.getAttribute('data-mode'))));
 
   $('#tbBrand').addEventListener('click', () => { if (confirm('回到标题画面？（自动存档已保存）')) { showScreen('title'); renderTitleState(); } });
-  $('#tbSide').addEventListener('click', () => $('#sidePanel').classList.toggle('open'));
+  $('#tbSide').addEventListener('click', () => toggleSide());
+  const bd = $('#sideBackdrop'); if (bd) bd.addEventListener('click', () => toggleSide(false));
+  const sc = $('#sideClose'); if (sc) sc.addEventListener('click', () => toggleSide(false));
   $('#tbTasks').addEventListener('click', () => openTasks());
   $('#tbShop').addEventListener('click', () => { if (G.shop && G.shop.name) openShop(); else sendInput('商店'); });
   $('#tbBag').addEventListener('click', () => openBackpack());
@@ -3415,7 +3793,7 @@ function init(){
   const q = new URLSearchParams(location.search);
   if (q.get('demo')) setTimeout(() => runDemo(q), 60);
   if (q.get('mock')){ window.__mock = true; if (q.get('autostart')) setTimeout(() => startGame(q.get('autostart')), 120); }
-  if (q.get('screen') === 'intro') showIntro();
+  if (q.get('screen') === 'intro'){ introIdx = Math.max(0, Math.min(INTRO_PAGES.length - 1, parseInt(q.get('intro') || '0', 10) || 0)); renderIntro(); showScreen('intro'); }
   else if (q.get('screen') === 'mode') showScreen('mode');
   if (q.get('fatetest')){
     G = defaultG('fate'); G.started = true;
@@ -3442,6 +3820,7 @@ function init(){
 /* ================= 演示（?demo=1 用于自查 UI） ================= */
 function runDemo(q){
   q = q || new URLSearchParams();
+  if (q.get('modal') || q.get('noscroll')) window.__noscroll = true;
   const demoG = defaultG('fate');
   demoG.started = true;
   demoG.xunCount = 4;
@@ -3450,7 +3829,7 @@ function runDemo(q){
     '姓名':'清微','性别':'男','年龄':'18','称号':'新生','环位':'二环·咒师·初期','环修':'42/150','学派':'银环学院·正式生',
     '属性':'才性13(40/165) 灵觉14(10/170) 意志11(20/155) 术力12(55/160) 迅捷10(0/150) 气运12(0/160)',
     '魅力':'清秀','血脉':'精灵裔','源':'霜森',
-    '气血':'76/100','咒力':'67/100','神念':'30/40','回响':'55/100','寿元':'88/90',
+    '气血':'76/100','咒力':'67/100','神念':'30/40','回响':'78/100','寿元':'88/90',
     '灵金':'480','异常':'无','时间':'回响历321年·春·中旬','旬数':'第5旬','本旬已用':'0天','地点':'银环城·学院',
     '秘典':'4/6（出战 4/6）','背包':'6/24格','装备':'霜语法杖/学徒法袍/灵泉戒指/—','任务':'护送商队 第1/2旬','命途':'钟鸣之夜 第2/4幕（剩2旬）',
     '好感':'艾琳·维尔38 · 凯尔·灰语12 · 希尔薇娅·诺5','主线':'钟声每夜三响——你总觉得不是旧钟。'
@@ -3503,10 +3882,11 @@ function runDemo(q){
 ◆选项|研习|再闭关一旬
 ◆选项|机缘|去图书馆借阅霜院残页
 ◆选项|探索|下课后去灰市转转
+◆行|（这条写在面板之外，应自动显示为正文）
 ◆旬末|环修=+8|回响=+2|寿元=-10天|灵金=0|异常=无|事件=无
 ◆状态|姓名=清微|性别=男|年龄=18|称号=新生|环位=二环·咒师·初期|环修=50/150|学派=银环学院·正式生
 ◆状态|属性=才性13(40/165) 灵觉14(10/170) 意志11(20/155) 术力12(55/160) 迅捷10(0/150) 气运12(0/160)|魅力=清秀|血脉=精灵裔|源=霜森
-◆状态|气血=76/100|咒力=67/100|神念=30/40|回响=57/100|寿元=88/90
+◆状态|气血=76/100|咒力=67/100|神念=30/40|回响=82/100|寿元=88/90
 ◆状态|灵金=480|异常=无|时间=回响历321年·春·下旬|旬数=第6旬|本旬已用=0天|地点=银环城·学院
 ◆状态|秘典=4/6（出战 4/6）|背包=6/24格|装备=霜语法杖/学徒法袍/灵泉戒指/—
 ◆状态|任务=护送商队 第1/2旬|命途=钟鸣之夜 第2/4幕（剩2旬）
