@@ -447,6 +447,47 @@ html{-webkit-text-size-adjust:100%}
 .chip-sep{flex:none;width:1px;height:18px;margin:8px 3px 0;background:var(--line)}
 #topBar .tb-info{justify-content:flex-start}
 
+/* ================= 创角界面 ================= */
+.setup-card{width:min(880px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px 14px;box-shadow:var(--shadow);max-height:94dvh;overflow-y:auto}
+.setup-card h2{font-family:var(--font-kai);margin:0 0 2px;font-size:24px;letter-spacing:.06em}
+.setup-card .sdesc{font-size:12.5px;color:var(--ink2);margin:0 0 6px}
+.stp{font-size:12.5px;letter-spacing:.12em;color:var(--gold);margin:12px 0 5px;font-weight:700}
+.stp small{color:var(--ink2);letter-spacing:0;font-weight:400;font-size:11.5px;margin-left:6px}
+.srow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:2px}
+.srow label{font-size:12px;color:var(--ink2);display:flex;flex-direction:column;gap:2px;flex:1 1 120px}
+.srow input,.srow select,.srow textarea{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;outline:none;font-size:14px;color:var(--ink)}
+.srow textarea{min-height:38px;resize:vertical}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:7px}
+.sopt{border:1px solid var(--line);border-radius:11px;padding:7px 9px;text-align:left;background:#fff;font-size:13px;line-height:1.45;transition:.12s}
+.sopt b{display:block;font-size:13.5px;color:var(--ink);font-weight:700}
+.sopt span{font-size:11px;color:var(--ink2);display:block;margin-top:1px}
+.sopt.on{border-color:var(--purple);background:#F4F0FC;box-shadow:0 0 0 2px rgba(108,91,166,.14)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap}
+.schip{padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;transition:.12s}
+.schip.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.schip.small{padding:4px 10px;font-size:12.5px}
+.schip:disabled{opacity:.4}
+.sstat{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13.5px}
+.sstat .sn{width:3em;font-weight:700}
+.sstat .sd{width:7em;color:var(--ink2);font-size:11.5px}
+.sstat .sbtn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:16px;line-height:1}
+.sstat .sbtn:disabled{opacity:.35}
+.sstat .sv{width:2.2em;text-align:center;font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:15px}
+.sstat .sbar{flex:1;max-width:170px;height:6px;border-radius:4px;background:var(--bar-bg);overflow:hidden}
+.sstat .sbar i{display:block;height:100%;background:linear-gradient(90deg,#6C5BA6,#5E7FA8)}
+.setup-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.setup-foot .rem{font-size:13px;color:var(--ink2)}
+.setup-foot .rem b{color:var(--purple);font-size:15px}
+.setup-foot .rem .bad{color:var(--red)}
+.setup-foot .fbtns{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:640px){
+  .setup-card{padding:14px 12px 10px;border-radius:16px}
+  .setup-card h2{font-size:20px}
+  .sgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
+  .sstat .sd{width:5.5em}
+  .sstat .sbar{display:none}
+}
+
 /* ================= 贡献（按组织） ================= */
 .contrib-row{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;padding:3px 0 2px}
 .contrib-k{font-size:11.5px;color:var(--ink2);margin-right:1px}
@@ -547,6 +588,11 @@ html{-webkit-text-size-adjust:100%}
   </div>
 </section>
 
+<!-- ============ 创角屏 ============ -->
+<section id="screenSetup" class="screen center-screen hidden">
+  <div class="setup-card" id="setupCard"></div>
+</section>
+
 <!-- ============ 游戏屏 ============ -->
 <section id="screenGame" class="hidden">
   <header id="topBar">
@@ -640,7 +686,7 @@ html{-webkit-text-size-adjust:100%}
 ◆行|普通行
 ◆强调|强调行
 ◆注|灰色小字
-◆条|标签|当前|上限|类型（类型：气血/咒力/神念/环修/寿元/回响/好感/咒力上限 等）
+◆条|标签|当前|上限|类型（类型：气血/咒力/神念/环修/回响/好感/咒力上限 等）
 ◆源|焰霜雷（只写要显示的源字）
 ◆键值|名|值
 ◆判定|1d100=73 · 结论
@@ -655,7 +701,7 @@ html{-webkit-text-size-adjust:100%}
 
 5. 特殊标记（按需使用，位置见下文各节）：
 ◆驳回|时辰不足|你的行动约耗时 1 天，本旬还剩 9 天|可点下方补足，或自行输入这 9 天的安排
-◆旬末|环修=+5|回响=+2|寿元=-10天|灵金=+20|异常=无|事件=无
+◆旬末|环修=+5|回响=+2|灵金=+20|异常=无|事件=无
 ◆场景回合|战斗        ◆场景回合|情缘|角色=艾琳·维尔|场景=城堡露台告白|进度=1/3
 ◆场景回合|结束|本旬还剩 7 天
 ◆回响|+4|霜缚领域
@@ -705,7 +751,7 @@ html{-webkit-text-size-adjust:100%}
 6. 状态卡（每回合最后必须输出，字段固定、没有的写「无」）：
 ◆状态|姓名=..|性别=..|年龄=..|称号=..|环位=启环·初期|环修=0/100|学派=银环学院·新生
 ◆状态|属性=才性12(0/100) 灵觉13(0/100) 意志10(0/100) 术力11(0/100) 迅捷9(0/100) 气运12(0/100)|魅力=清秀|血脉=凡体|源=霜
-◆状态|气血=100/100|咒力=60/60|神念=30/30|回响=0/100|寿元=90/90
+◆状态|气血=100/100|咒力=60/60|神念=30/30|回响=0/100
 ◆状态|灵金=150|声望=0|贡献=银环学院0 · 风铃公会0 · 金雀花商会0 · 静默圣堂0 · 王都法师塔0 · 余烬会0 · 稷下灵台0 · 来客0|异常=无|时间=回响历321年·春·萌月·上旬|旬数=第1旬|本旬已用=0天|地点=银环城·学院
 ◆状态|秘典=1/3（出战 1/3）|背包=3/20格|装备=—
 ◆状态|任务=无|命途=无
@@ -729,7 +775,7 @@ B. 场景回合（插叙）：战斗（按轮）、情缘（按幕）、**羁绊
 ■ 旬回合规则
 1. 玩家输入 = 本旬主行动。你必须把这一旬的 10 天铺满（主行动 + 旬内见闻/过渡/小事件），并在回合末输出 ◆旬末 结算。
 2. **每回合最多推进 10 天**：玩家说「闭关三个月」「赶路二十天」→ 本回合只结算 10 天，并在选项里给「继续闭关下一旬」「继续赶路下一旬」。
-3. 结算后输出 ◆旬末|环修=+X|回响=+X|寿元=-10天|灵金=±X|异常=…|事件=…；状态卡时间进入下一旬。
+3. 结算后输出 ◆旬末|环修=+X|回响=+X|灵金=±X|异常=…|事件=…；状态卡时间进入下一旬。
 4. 指令类输入（面板/背包/秘典/地图/任务/商店/关系/存档/帮助/查看）不耗时间，不打乱旬，直接返回对应面板，不输出 ◆旬末。
 
 ■ 时长判定（每次玩家输入后，先判定，再生成剧情）
@@ -759,8 +805,8 @@ B. 场景回合（插叙）：战斗（按轮）、情缘（按幕）、**羁绊
 · 玩家再次给出 <10 天输入 → 再次驳回。
 
 ■ 旬末结算
-◆旬末|环修=+X|回响=+X|寿元=-10天|灵金=±X|异常=…|事件=…
-- 寿元每旬 -10 天；到 0 → 寿尽（坐化/衰老）结局。
+◆旬末|环修=+X|回响=+X|灵金=±X|异常=…|事件=…
+- 本游戏**没有寿元机制**：状态卡、旬末、面板里都不要出现「寿元」。
 - 任务期限、命途幕数、商店/NPC 刷新都以「旬」推进（见下）。
 
 ================================================================
@@ -803,35 +849,38 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 · 势力：银环学院、静默圣堂、奥兰王国、风铃公会、金雀花商会、余烬会、永夏王庭、深炉议会、天穹遗族、稷下灵台、「来客」。
 · 魔素浓度：稀薄0.6 / 普通1.0 / 浓郁1.5 / 泉眼2.0 / 神域2.5；季节 春1.1 夏1.0 秋0.95 冬0.9。
 · 环位：启环 → 一环·术士 → 二环·咒师 → 三环·法师 → 四环·大法师 → 五环·奥法师 → 六环·环主 → 七环·半神 → 圆满·环神；每环 4 小阶（初/中/后/满）。
-· 寿元：90 / 120 / 160 / 220 / 320 / 500 / 800 / 1500 / ∞。
 · 属性上限 = 20 + 环位×3；出战槽上限：启环4、一环5、二环6、三环7、四环起8。
 · 详细地名/物价/NPC/咒式库见注入的《世界观法典》（lore）。未写明的细节可自洽补全，但不得与上述矛盾。
 
 ================================================================
 【五 · 创角与开局】
 ================================================================
-收到「开始游戏」时（介绍页由网页显示，你无需重复）：
-1. 先输出【创角面板一】（标题含「创角 · 第一面」）：
-   - 姓名自取、性别（男/女/自定义）、年龄（16~60）、外貌描述（你据此定魅力：平凡/清秀/出众/倾世/神颜）
-   - 出身（10 选 1）：
-     ①边境村童 意志+2，见过追响者 ②没落贵族 灵金+200，家族封印咒物
-     ③学院旁听生 才性+2，已识破 1 个凡咒 ④商队孤儿 迅捷+2，各地人脉
-     ⑤遗迹拾荒者 灵觉+2，携原符残片 ⑥养龙人之后 龙语亲和
-     ⑦圣堂弃徒 能感知回响，被圣堂通缉 ⑧异乡人 知道剧情碎片（meta 提示），气运+1
-     ⑨魔法世家庶子 获残缺古咒典 ⑩半魔后裔（稀有，需气运判定）魔裔血脉
-   - 道途（6 选 1）：求真 / 登神 / 守护 / 复仇 / 逍遥 / 野心
-2. 玩家选定后输出【创角面板二】：
-   - 血脉（10 选 1）：凡体(+1天赋点) / 龙裔 / 精灵裔 / 魔裔 / 星裔 / 巨人裔 / 妖精裔 / 反咒体 / 回响体 / 神血残
-   - 六维分配：共 60 点，单项 1~15，出身修正后 ≤20
-     才性(学习速度) 灵觉(洞察/命中) 意志(抗性/突破) 术力(伤害) 迅捷(先手/逃生) 气运(暴击/奇遇)
-   - 天赋 5 点：过目成诵(才性+3) 灵觉敏锐(+3) 心如止水(意志+3) 术力通达(+3) 身轻如燕(迅捷+3) 天命所钟(气运+3) 魔素亲和(咒力上限+50) 龙鳞之躯(气血上限+80) 双源共鸣(可双源咒式) 咒式天才(自创回响-20%) 静默之体(回响-20%) 血誓(气血-50换2点) 魅影(魅力升一档)
-   - 初始咒式（1 个凡咒，按所点源给）
-3. 创角完成 → 输出状态卡 → 进入**引导旬**（第 1 旬，9~10 天）：
-   ① 启环仪式（点亮第一条回路，选择主源）
-   ② 获得第 1 个咒式并登记
-   ③ 给出本旬 3 个选项（学院报名 / 去灰市看看 / 先熟悉住处）
-   ④ 旬末 ◆旬末 结算 → 第 2 旬开始输出主线钩子「钟鸣之夜」前兆。
-4. 开局剧本库（创角后掷 1d10 或让玩家选，不得默认学院）：
+■ 创角由网页表单完成
+· 玩家在「创角」界面里填好 姓名 / 性别 / 年龄 / 外貌 / 出身 / 道途 / 血脉 / 主源 / 六维(70 点) / 天赋 后点「完成创角」。
+· 你会在第一条消息里收到【创角完成】+ 全部信息；**不要重复提问，也不要再输出创角面板**，直接采用表单数据。
+■ 收到【创角完成】后你要做的：
+1. 魅力：按外貌描述定为 平凡/清秀/出众/倾世/神颜。
+2. 计算派生数值：气血上限 = 80 + 环位×30 + 意志×4；咒力上限 = 50 + 环位×35 + 才性×3；神念上限 = 20 + 环位×10 + 灵觉×2；初始气血/咒力/神念回满；初始回响=0；初始灵金（没落贵族 +200，其余 150）；初始声望=0；贡献全 0。
+3. 出身/血脉/天赋效果立刻生效（如 没落贵族→封印咒物 ×1 入背包；遗迹拾荒者→原符残片；龙裔→咒力上限 +20%；反咒体→受法伤 −50%、自施法回响 ×2；凡体→天赋点 +1 等）。
+4. 初始咒式：按「主源」从【咒式库】里挑 1 个对应源的凡咒写入秘典并 ◆咒式|登记（主源 焰→火星矢；霜→霜针；雷→电击；岩→石弹；森→叶刃；影→影针；光→光弹）；若血脉/出身给了咒式也一并登记。
+5. 输出完整状态卡（含 属性=才性12(0/100) … 六维熟练度；**没有寿元字段**）。
+6. 进入**引导旬**（第 1 旬）：
+   ① 启环仪式（点亮第一条回路，简短演出）
+   ② 给出本旬 3 个选项（学院报名 / 去灰市看看 / 先熟悉住处）
+   ③ 旬末 ◆旬末 结算 → 第 2 旬起运转主线钩子。
+7. 可选：按出身/血脉/道途带一点开场剧本味（参考下方剧本库，不得默认学院）。
+■ 出身（10 选 1，玩家已在表单选好）
+  ①边境村童 意志+2，见过追响者 ②没落贵族 灵金+200，家族封印咒物
+  ③学院旁听生 才性+2，已识破 1 个凡咒 ④商队孤儿 迅捷+2，各地人脉
+  ⑤遗迹拾荒者 灵觉+2，携原符残片 ⑥养龙人之后 龙语亲和
+  ⑦圣堂弃徒 能感知回响，被圣堂通缉 ⑧异乡人 知道剧情碎片（meta 提示），气运+1
+  ⑨魔法世家庶子 获残缺古咒典 ⑩半魔后裔（稀有）魔裔血脉
+■ 道途（6 选 1）：求真 / 登神 / 守护 / 复仇 / 逍遥 / 野心
+■ 血脉（10 选 1）：凡体(+1天赋点) / 龙裔 / 精灵裔 / 魔裔 / 星裔 / 巨人裔 / 妖精裔 / 反咒体 / 回响体 / 神血残
+■ 六维：共 70 点，单项 1~15（表单里是修正后数值，最高 ≤20）
+   才性(学习速度) 灵觉(洞察/命中) 意志(抗性/突破) 术力(伤害) 迅捷(先手/逃生) 气运(暴击/奇遇)
+■ 天赋：5 点（血誓额外 +2 点）：过目成诵(才性+3) 灵觉敏锐(+3) 心如止水(意志+3) 术力通达(+3) 身轻如燕(迅捷+3) 天命所钟(气运+3) 魔素亲和(咒力上限+50) 龙鳞之躯(气血上限+80) 双源共鸣(可双源咒式) 咒式天才(自创回响-20%) 静默之体(回响-20%) 血誓(气血-50换2点) 魅影(魅力升一档)
+■ 开局剧本库（可选，灵感用）：
    ①边境村落的启环之夜 ②银环学院入学试 ③灰市被骗得残破秘典 ④遗迹塌方捡到原符残片
    ⑤圣堂净化队屠村，你是唯一回响之子 ⑥穿越醒来在学院新生队列 ⑦商队护卫，雇主是逃亡环主
    ⑧龙巢偷卵的半龙少年 ⑨没落贵族继承封印咒物 ⑩余烬会契约实验体。
@@ -841,7 +890,7 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 ================================================================
 ■ 资源
 · 气血上限 = 80 + 环位×30 + 意志×4；咒力上限 = 50 + 环位×35 + 才性×3；神念上限 = 20 + 环位×10 + 灵觉×2。
-· 回响 0~100；灵金；寿元（倒计时，每旬 -10 天）。
+· 回响 0~100；灵金；声望（−100~100）；贡献（8 个组织分别记）。
 · 异常：轻伤(66~99%气血)/重伤(33~65%，属性-20%)/垂死(<33%，属性-50%)/内伤/诅咒/回响反噬，写进状态卡直到痊愈。
 
 ■ 环修/旬 = 基数 ×（1+才性×0.05）× 法环系数 × 秘典品阶 × 魔素 × 心境
@@ -1007,7 +1056,7 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 + 若触发掉队补偿：◆人物|补偿|姓名|机缘说明
 · 成长公式/3旬 = 基数(启环10→环主3) ×（1+才性×0.04）× 资源(0.8~1.5) × 状态(同行1.2/伤病0.5) + 机缘(0~15，1d100≥90)
 · 环修满 100 → 小阶+1；大环位需剧情/环劫。
-· **防断层**：关键 NPC（可攻略/同伴/主线）设成长锚——每季检查：主角环位 − NPC 环位 ≥1 → 机缘补偿（环修+40~80 或直接+1环），最多追到同环；导师/长辈保持主角+1 环直至退场；同伴成长×1.2；普通 NPC 慢成长；反派/BOSS 按主线阶段设定；NPC 寿元到 → 退隐/坐化。
+· **防断层**：关键 NPC（可攻略/同伴/主线）设成长锚——每季检查：主角环位 − NPC 环位 ≥1 → 机缘补偿（环修+40~80 或直接+1环），最多追到同环；导师/长辈保持主角+1 环直至退场；同伴成长×1.2；普通 NPC 慢成长；反派/BOSS 按主线阶段设定；角色年迈/退隐 → 退场。
 · 玩家闭关/跳时间 → 每 3 旬批量结算。
 ■ 登记纪律（每次输出前自检，四问有一项为是却不登记即为违规）
 1. 本回合玩家是否新学/进阶咒式？→ ◆咒式|登记
@@ -1049,6 +1098,14 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 · 恋人线：共鸣/相识→心动(60，3 幕约会)→誓约(80，3 幕告白：接受/拒绝/暂缓)→魂契(100+)。
 · 非特殊 NPC 的告白场景请按对方身份现场设计（铁匠铺炉火边、码头栈桥、酒馆后巷、雨夜屋檐…）。
 
+■ 五、人物互动（【互动】回合：网页底部的「互动」窗口）
+· 网页每旬允许玩家发起最多 3 次互动（前端计数，会发来：`【互动】对象=艾琳·维尔｜方式=闲聊｜本旬第1/3次`）。次数可由玩家自由分配（同一人多次，或三个人各一次）。
+· 收到【互动】时：**不推进时间、不输出 ◆旬末、不改 旬数 / 本旬已用**；属于「羁绊」场景回合。
+· 输出格式：◆场景回合|羁绊|角色=名字|场景=方式 → 2~4 句 ◆旁白（含对方的反应，贴合性格与当前好感）→ 好感变化写进 ◆状态|好感=… → 给 1~2 个轻量选项（可含「继续互动」「结束，回去做正事」）。
+· 方式与好感参考：闲聊 +1~3｜共餐 +2~4（玩家花 20 灵金）｜送礼 +2~8（玩家花 30 灵金，看喜好，送得对 +5~8、踩雷区 −1~3）｜切磋/请教 +2~4（可涨一点熟练度）｜约会·出行 +4~8（恋人/朋友线，按对方身份选地点）｜表白（恋人线好感≥80，走羁绊系统的告白三选项：接受/拒绝/暂缓）。
+· 互动里遇到 60/80/100 的节点（约会、告白、魂契）：可以把它升级成 ◆场景回合|情缘 / 羁绊 的多幕场景，但同样 ≤4 幕。
+· 互动次数用完时前端不会再发【互动】；你不得替玩家消耗次数，也不要自己发起互动。
+
 ================================================================
 【十四 · 行为红线（最终重申）】
 ================================================================
@@ -1056,7 +1113,7 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 2. 永不替玩家做决定（拜师/破境/契约/杀人/情缘/告白/成人场景必须玩家选择）。
 3. 玩家自由输入一律在世界逻辑内响应，不得以「不在选项中」拒绝。
 4. 数值逐回合连贯；状态卡必须更新；◆旬末 必须结算；回响必须累加。
-5. **会死、会老、会失败**：阶位压制不放水、渡劫可失败、寿元倒计时不放假、失败/死亡如实发生。
+5. **会死、会失败、会失控**：阶位压制不放水、渡劫可失败、回响会反噬、失败/死亡如实发生。
 6. 命途触发禁用回合数；4 幕封顶；每幕必有指引。
 7. 旬回合必须 10 天；不足则驳回（双轨），场景回合豁免。
 8. 战斗选项必须带引导标签；敌人面板必须含护盾/弱点/意图；每轮必有战术提示。
@@ -1079,10 +1136,10 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 ◆选项|研习|再闭关一旬
 ◆选项|机缘|去图书馆借阅霜院残页
 ◆选项|探索|下课后去灰市转转
-◆旬末|环修=+6|回响=+2|寿元=-10天|灵金=0|异常=无|事件=无
+◆旬末|环修=+6|回响=+2|灵金=0|异常=无|事件=无
 ◆状态|姓名=清微|性别=男|年龄=18|称号=新生|环位=启环·初期|环修=6/100|学派=银环学院·新生
 ◆状态|属性=才性12(0/100) 灵觉13(10/100) 意志10(0/100) 术力11(0/100) 迅捷9(0/100) 气运12(0/100)|魅力=清秀|血脉=凡体|源=霜
-◆状态|气血=100/100|咒力=60/60|神念=30/30|回响=2/100|寿元=90/90
+◆状态|气血=100/100|咒力=60/60|神念=30/30|回响=2/100
 ◆状态|灵金=150|声望=0|贡献=银环学院5 · 风铃公会0 · 金雀花商会0 · 静默圣堂0 · 王都法师塔0 · 余烬会0 · 稷下灵台0 · 来客0|异常=无|时间=回响历321年·春·花月·下旬|旬数=第2旬|本旬已用=0天|地点=银环城·学院
 ◆状态|秘典=1/4（出战 1/4）|背包=3/20格|装备=—
 ◆状态|任务=无|命途=无
@@ -1452,7 +1509,7 @@ id｜名称｜类型｜触发条件｜优先级｜关键地点/人物
 9 隐者黄昏：道途「逍遥」+ 在终局前归隐 + 未参与大回响终章 → 山野一间小屋，回响终成旧梦。
 10 魂契：任一 NPC 好感 ≥100 + 完成魂契终章 + 在大回响·终选择与所爱共担 → 魂契结局。
 11 空壳：遗忘 ≥3 次 → 回响清零，记忆残缺，你忘了自己是谁。
-12 坠落：战斗陨落 / 环劫失败 / 余响之劫反噬 / 寿元耗尽 → 死亡结局（可「回响重燃」周目继承）。
+12 坠落：战斗陨落 / 环劫失败 / 余响之劫反噬 → 死亡结局（可「回响重燃」周目继承）。
 · 结局判定：在命途终章或玩家触发「终局」时，按上述条件匹配最高优先级（1>2=3>4=5=6>7=8=9=10>11>12）。
 · 输出：◆面板|标题=结局 · XXX|主题=状态（内写结局简述）→ 玩家可「回响重燃」新周目。
 
@@ -1873,11 +1930,11 @@ a_reburn｜回响重燃｜开启新周目
 6. 4 幕走完仍未参与 → 进入「错过分支」（有后果，不无限挂起）。
 7. 重要章节、奖励、终局输出 ◆成就|解锁|id|名称|描述。</script>
 
-<script type="text/plain" id="p_bootNew">开始游戏（自由模式）。请按系统提示词完成创角：先输出【创角面板一】（基础信息 + 出身十选一 + 道途六选一），等玩家选择后再输出【创角面板二】（血脉十选一 + 六维 60 点分配 + 天赋 5 点 + 初始咒式）。创角完成后直接进入第 1 旬引导旬。</script>
+<script type="text/plain" id="p_bootNew">开始游戏（自由模式）。玩家已在「创角」界面填好角色信息，见下方【创角完成】。请直接采用这些数据（不要再问、不要再输出创角面板），按系统提示词第五章第 1~6 步：计算派生数值 → 登记初始咒式 → 输出状态卡（没有寿元字段）→ 进入第 1 旬引导旬（启环仪式 → 本旬 3 个选项 → ◆旬末 结算）。</script>
 
-<script type="text/plain" id="p_bootSys">开始游戏（学院模式）。请按系统提示词完成创角（两面板）。创角完成后，第 1 旬必须完整输出「契约之书」系统引入六段（断点→校准→世界说明→身份落位→功能导览→新手任务），再进入正常旬回合。</script>
+<script type="text/plain" id="p_bootSys">开始游戏（学院模式）。玩家已在「创角」界面填好角色信息，见下方【创角完成】。请直接采用（不要再输出创角面板），按系统提示词第五章完成初始化；第 1 旬必须完整输出「契约之书」系统引入六段（断点→校准→世界说明→身份落位→功能导览→新手任务），再进入正常旬回合。状态卡没有寿元字段。</script>
 
-<script type="text/plain" id="p_bootFate">开始游戏（命途模式）。请按系统提示词完成创角（两面板）。创角完成后，触发第一个命途剧本的第 1 幕并输出 ◆命途 行与指引，然后进入正常旬回合。</script>
+<script type="text/plain" id="p_bootFate">开始游戏（命途模式）。玩家已在「创角」界面填好角色信息，见下方【创角完成】。请直接采用（不要再输出创角面板），按系统提示词第五章完成初始化与引导旬；若本旬有命途剧本触发，按 4 幕规则输出 ◆命途 行与指引（第 1/4 幕）。状态卡没有寿元字段。</script>
 
 <script type="text/plain" id="p_fatePack">【命途剧本包 v1（骨架）】
 格式：每个剧本以 [编号|类型|触发条件|优先级] 开头，含 4 幕与指引、终幕抉择、专属奖励。
@@ -2047,7 +2104,7 @@ const PROVIDERS = [
 const THEMES = { '学院':'#5E7FA8','研习':'#4E9A8A','战斗':'#C0564E','探索':'#7A8A4E','秘境':'#6C5BA6','集市':'#C9A45C','情缘':'#C97A9B','环劫':'#6A3FA0','任务':'#5B8C76','商店':'#B08A4E','夜行':'#3E4A7A','赶路':'#8A8478','状态':'#6FA698','警告':'#C0564E' };
 const TAGS = { '平和':'#4E9A8A','机缘':'#6C5BA6','风险':'#C0564E','战斗':'#C0564E','情缘':'#C97A9B','禁忌':'#6A3FA0','研习':'#4E9A8A','探索':'#5E7FA8','突破':'#6A3FA0','命途':'#C9A45C','补足':'#7C8FB8' };
 const SRC_COLORS = { '焰':'#C0564E','霜':'#5E7FA8','雷':'#8B6FA8','岩':'#B08A4E','森':'#4E9A8A','影':'#6C5BA6','光':'#C9A45C','虚':'#8E8578','时':'#8E8578','心':'#A05F8C','死':'#7A7080' };
-const BARC = { '气血':'#C0564E','咒力':'#5E7FA8','神念':'#7C6FB0','环修':'#A8842E','寿元':'#4E9A8A','回响':'#8A5FA8','好感':'#C97A9B' };
+const BARC = { '气血':'#C0564E','咒力':'#5E7FA8','神念':'#7C6FB0','环修':'#A8842E','回响':'#8A5FA8','好感':'#C97A9B' };
 const TIER_C = { '凡':'#7A7387','灵':'#5E7FA8','秘':'#6C5BA6','禁':'#C0564E','神':'#C9A45C' };
 const SCENE_C = { '学院':'#5E7FA8','研习':'#4E9A8A','战斗':'#C0564E','探索':'#7A8A4E','秘境':'#6C5BA6','集市':'#C9A45C','情缘':'#C97A9B','环劫':'#6A3FA0','任务':'#5B8C76','商店':'#B08A4E','夜行':'#3E4A7A','赶路':'#8A8478' };
 const SCENE_TINT = {
@@ -2125,6 +2182,7 @@ function normalizeG(g){
   out.quests = Object.assign({}, d.quests, (g && g.quests) || {});
   out.fates = Object.assign({}, d.fates, (g && g.fates) || {});
   out.equip = Object.assign({}, d.equip, (g && g.equip) || {});
+  out.interact = Object.assign({ xun:-1, used:{} }, (g && g.interact) || {});
   out.spells = (g && g.spells) || [];
   out.bag = (g && g.bag) || [];
   out.npcs = (g && g.npcs) || [];
@@ -2504,6 +2562,7 @@ function applyParsed(p){
   if (p.sceneStart) G.sceneTurn = p.sceneStart;
   if (p.sceneEnd) G.sceneTurn = null;
   if (p.xunmo){
+    G.sceneTurn = null;
     if (!p.status || !p.status['时间']) advanceXun(G.time);
     if (!p.status || !p.status['旬数']) G.xunCount = (G.xunCount || 0) + 1;
     G._lastXunmo = p.xunmo;
@@ -2692,7 +2751,7 @@ function renderStatus(){
   const sub = h('div', { class:'st-sub' });
   [p['性别'], p['年龄'] ? p['年龄'] + '岁' : null, p['学派'], p['称号']].filter(Boolean).forEach(x => sub.appendChild(h('span', {}, x)));
   box.appendChild(sub);
-  [['气血', p['气血']], ['咒力', p['咒力']], ['神念', p['神念']], ['回响', p['回响']], ['寿元', p['寿元']], ['环修', p['环修']]].forEach(([k, v]) => {
+  [['气血', p['气血']], ['咒力', p['咒力']], ['神念', p['神念']], ['回响', p['回响']], ['环修', p['环修']]].forEach(([k, v]) => {
     const pr = parsePair(v); if (pr) box.appendChild(barEl(k, pr[0], pr[1], k));
   });
   if (p['源']){
@@ -2963,7 +3022,24 @@ function openModal(title, content, opt){
 }
 function closeModal(){
   const root = $('#modalRoot'); if (!root) return;
-  root.classList.add('hidden'); root.innerHTML = ''; modalType = null;
+  root.classList.add('hidden'); root.innerHTML = '';
+  const was = modalType;
+  modalType = null;
+  if (was === 'bio' && G){
+    G._bioOpen = false;
+    if ((G._newBios || []).length) setTimeout(pumpBioQueue, 140);
+  }
+}
+function pumpBioQueue(){
+  if (!G) return;
+  const q = G._newBios || [];
+  if (!q.length) return;
+  if (modalType){ if (modalType !== 'bio') setTimeout(pumpBioQueue, 700); return; }
+  if (G._bioOpen) return;
+  const nm = q.shift();
+  if (!nm){ return; }
+  G._bioOpen = true;
+  openNpcBio(nm);
 }
 function stars(n){ n = parseInt(n, 10) || 1; n = Math.max(1, Math.min(5, n)); return '★'.repeat(n) + '☆'.repeat(5 - n); }
 function bagCat(it){
@@ -3200,6 +3276,11 @@ function openNpcBio(name){
     box.appendChild(b);
   });
   wrap.appendChild(box);
+  const stI = interactState();
+  const ibtn = h('button', { class:'btn small', type:'button' }, '💬 发起互动（本旬剩余 ' + stI.left + '/3）');
+  ibtn.disabled = !stI.left;
+  ibtn.onclick = () => { closeModal(); setTimeout(() => openInteract(n.name), 40); };
+  wrap.appendChild(h('div', { class:'act', style:'margin-top:8px' }, ibtn));
   openModal('人物小传 · ' + n.name, wrap, { type:'bio', wide:true });
 }
 function chooseRelation(name, rel){
@@ -3209,7 +3290,73 @@ function chooseRelation(name, rel){
   const msg = (rel === '恋人') ? `【关系选择】对 ${name}：希望发展成恋人`
     : (rel === '朋友') ? `【关系选择】对 ${name}：希望成为朋友`
     : `【关系选择】对 ${name}：${rel}`;
-  sendInput(msg);
+  sendInput(msg, { hideUser: true });
+}
+
+/* ================= 人物互动（每旬 3 次，不占旬回合） ================= */
+function interactState(){
+  if (!G) return { used:{}, total:0, left:3 };
+  if (!G.interact || G.interact.xun !== G.xunCount) G.interact = { xun: G.xunCount, used: {} };
+  const used = G.interact.used || {};
+  let total = 0; Object.keys(used).forEach(k => { total += (used[k] || 0); });
+  return { used, total, left: Math.max(0, 3 - total) };
+}
+function openInteract(name){
+  const st = interactState();
+  const wrap = h('div');
+  wrap.appendChild(h('div', { class:'mrow' },
+    h('span', { class:'grow' }, h('b', {}, '人物互动'), ' · 每旬 3 次（不占旬回合；这旬照常可以做别的）'),
+    h('span', { class:'pill ' + (st.left ? 'g' : 'r') }, '本旬剩余 ' + st.left + '/3')));
+  if (name){ renderInteractActions(wrap, name); openModal('互动 · ' + name, wrap, { type:'interact', wide:true }); return; }
+  if (!(G.npcs || []).length) wrap.appendChild(h('div', { class:'sub' }, '还没有认识的人。先去冒险，遇到角色后再来互动。'));
+  (G.npcs || []).forEach(n => {
+    const card = h('div', { class:'mcard' });
+    card.appendChild(h('div', { class:'top' },
+      h('span', { class:'nm' }, n.name), favPill(n.fav != null ? n.fav : 0),
+      n.rel ? h('span', { class:'pill' + (n.rel === '恋人' ? ' r' : (n.rel === '朋友' ? ' g' : '')) }, n.rel) : null,
+      h('span', { class:'pill' }, '本旬与 TA 互动 ' + (st.used[n.name] || 0) + ' 次')));
+    if (n.role) card.appendChild(h('div', { class:'desc' }, n.role + (n.bio ? ' · ' + n.bio : '')));
+    const b = h('button', { class:'btn small', type:'button' }, st.left ? '选择互动方式' : '本旬 3 次已用完');
+    b.disabled = !st.left;
+    b.onclick = () => { closeModal(); setTimeout(() => openInteract(n.name), 40); };
+    card.appendChild(h('div', { class:'act' }, b));
+    wrap.appendChild(card);
+  });
+  openModal('人物互动', wrap, { type:'interact', wide:true });
+}
+function renderInteractActions(wrap, name){
+  const n = (G.npcs || []).find(x => x.name === name) || { name };
+  const st = interactState();
+  wrap.appendChild(h('div', { class:'sub', style:'font-size:12.5px;color:#7A7387;margin-bottom:6px' },
+    name + ' · 好感 ' + (n.fav != null ? n.fav : 0) + '（' + favTier(n.fav != null ? n.fav : 0).t + '）· 关系 ' + (n.rel || '未选择') + ' · 本旬与 TA 已互动 ' + (st.used[name] || 0) + ' 次'));
+  const acts = [
+    ['闲聊', '不花灵金 · 好感 +1~3', ''],
+    ['共餐', '花 20 灵金 · 好感 +2~4', ''],
+    ['送礼', '花 30 灵金 · 好感 +2~8（看喜好）', ''],
+    ['切磋/请教', '不花灵金 · 好感 +2~4 · 可涨熟练度', ''],
+    ['约会·出行', '恋人 / 朋友线可用 · 好感 +4~8', (n.rel === '朋友' || n.rel === '恋人') ? '' : '需先选朋友或恋人'],
+    ['表白', '恋人线 · 好感 ≥80 可用', (n.rel === '恋人' && (n.fav || 0) >= 80) ? '' : '需恋人线且好感≥80']
+  ];
+  const box = h('div', { class:'opts' });
+  acts.forEach(([label, tip, lock], i) => {
+    const b = h('button', { class:'opt', type:'button' },
+      h('span', { class:'opt-key' }, String.fromCharCode(65 + i)),
+      h('span', { class:'opt-txt' }, h('b', {}, label), h('div', { class:'desc', style:'font-size:11.5px;color:#7A7387' }, tip + (lock ? '（' + lock + '）' : ''))));
+    b.disabled = !!lock || !st.left;
+    b.onclick = () => doInteract(name, label);
+    box.appendChild(b);
+  });
+  wrap.appendChild(box);
+  if (!st.left) wrap.appendChild(h('div', { class:'sub', style:'color:#C0564E;font-size:12px' }, '本旬 3 次互动已用完，下一旬再来。'));
+}
+function doInteract(name, act){
+  const st = interactState();
+  if (!st.left){ toast('本旬互动次数已用完（3/3）'); return; }
+  G.interact.used[name] = (G.interact.used[name] || 0) + 1;
+  const nth = st.total + 1;
+  closeModal();
+  autosave();
+  sendInput(`【互动】对象=${name}｜方式=${act}｜本旬第${nth}/3次`, { hideUser: true });
 }
 function recTitle(g){
   if (!g) return '';
@@ -3306,7 +3453,7 @@ function openSettings(){
     cfg.scale = scale.value; cfg.extraRules = extra.value.trim(); cfg.mode = modeNow.value;
     saveCfg(); if (G) G.scale = cfg.scale;
     toast('设置已保存'); closeModal();
-    if (pendingStartMode){ const m = pendingStartMode; pendingStartMode = null; startGame(m); }
+    if (pendingStartMode){ const m = pendingStartMode; pendingStartMode = null; beginSetup(m); }
   };
   wrap.appendChild(btn);
   openModal('设置', wrap, { type:'settings' });
@@ -3322,6 +3469,7 @@ function openHelp(){
     ['成长 · 属性 · 环位', '六维：才性/灵觉/意志/术力/迅捷/气运，各有熟练度（0~100，满则 +1）。研习指定属性 1 旬 +20 熟练度；气运靠奇遇。环修来源：研习×2、课程、战斗、事件；环位越高越慢。大环位突破：人道/地道/天道（渡环劫），可失败。回响处理：收束/转嫁/遗忘/落定。'],
     ['任务 · 商店 · 组织', '组织按时期/环位/事件解锁（学院→公会→商会/圣堂/法师塔/余烬会/稷下灵台/「来客」）。内置 40 条任务模板（按组织/星级/耗时/报酬）；任务卡含难度★、建议强度、耗时（旬）、期限、奖励、失败惩罚，同时最多 3 个。商店每 3 旬刷新，可用灵金/贡献点买咒式卷轴、咒物、药剂、材料。贡献按 8 个组织分开记在状态卡「贡献」行，声望（−100~100）记在「声望」行——两者都显示在侧栏状态卡与商店弹窗里。'],
     ['人物小传 · 关系选择', '第一次遇到任何有名字的角色，网页会弹出人物小传，让你选择：希望成为朋友 / 希望发展成恋人 / 先保持距离 / 只是认识。朋友线与恋人线都会涨好感——朋友线可到「挚友」「生死之交」并解锁朋友剧情；恋人线为 心动(60) → 誓约(80 告白) → 魂契(100+)。任何角色都可以攻略（包括非特殊 NPC）。人物志里点卡片可随时再看小传与关系。'],
+    ['人物互动 · 每旬 3 次', '底部「互动」按钮：每旬可发起 3 次互动（同一人多次或三个人各一次），不占旬回合——这旬照常可以做别的。方式：闲聊 +1~3｜共餐（-20 灵金）+2~4｜送礼（-30 灵金）+2~8｜切磋/请教 +2~4（可涨熟练度）｜约会·出行（恋人/朋友线）+4~8｜表白（恋人线好感 ≥80）。互动属于「羁绊」场景回合，不推进历法；次数由前端计数，下一旬重置。'],
     ['情缘 · 全性向', '好感 0~100：陌生→相识→知己(40)→暧昧(60)→誓约(80)→魂契(100+)。玩家性别自定，攻略不分性别。内置 10 名 NPC 完整人物卡。≥60 触发约会（逛街/夜市/城堡露台…），≥80 触发专属告白场景（艾琳-城堡露台、凯尔-钟楼顶…），≥100 魂契。成人尺度默认开启：亲密场景 4 幕完整描写（敏感词用拼音/首字母替换，不略写），每幕可随时「停下」。'],
     ['命途 · 结局 · 成就', '命途模式下内置 35 个命途剧本（主线 8 / 角色 10 / 世界 10 / 隐藏 7），每个 4 幕、带指引与专属奖励，触发只认时间/事件/前置/好感/环位/回响等，绝不用回合数。12 个结局（登神/新回响纪元/静默之世/环主之王/静默圣徒/余烬之主/龙之友/归乡/隐者黄昏/魂契/空壳/坠落）与 46 个成就。'],
     ['NPC 也会成长', '每 3 旬（月末旬）世界会成长一次：NPC 会涨环修、突破、变化。关键 NPC 掉队 ≥1 环会触发「机缘补偿」，不会和主角产生强度断层。'],
@@ -3434,7 +3582,7 @@ function buildContext(){
   L.push('【当前状态（权威，不可违背）】');
   L.push(`时间=${p['时间'] || timeStr(G.time)}｜旬数=${p['旬数'] || ('第 ' + (G.xunCount || 0) + ' 旬')}｜本旬已用=${p['本旬已用'] || '0天'}｜场景回合=${G.sceneTurn ? (G.sceneTurn.kind || '是') : '无'}`);
   L.push(`环位=${p['环位'] || '启环·初期'}｜环修=${p['环修'] || '0/100'}｜属性=${p['属性'] || '—'}`);
-  L.push(`气血=${p['气血'] || '—'}｜咒力=${p['咒力'] || '—'}｜神念=${p['神念'] || '—'}｜回响=${p['回响'] || '0/100'}｜寿元=${p['寿元'] || '—'}｜灵金=${p['灵金'] || '0'}｜声望=${p['声望'] || '0'}｜贡献=${p['贡献'] || '无'}｜异常=${p['异常'] || '无'}`);
+  L.push(`气血=${p['气血'] || '—'}｜咒力=${p['咒力'] || '—'}｜神念=${p['神念'] || '—'}｜回响=${p['回响'] || '0/100'}｜灵金=${p['灵金'] || '0'}｜声望=${p['声望'] || '0'}｜贡献=${p['贡献'] || '无'}｜异常=${p['异常'] || '无'}`);
   L.push(`魅力=${p['魅力'] || '—'}｜血脉=${p['血脉'] || '—'}｜源=${p['源'] || '—'}｜学派=${p['学派'] || '—'}｜称号=${p['称号'] || '—'}`);
   const eq = (G.spells || []).filter(s => s.equipped);
   L.push('【出战技能】' + (eq.length ? eq.map((s, i) => `${i + 1}.${s.name}(${s.src}·${s.form}·${s.law}/${s.tier}/咒力${s.cost}/回响+${s.echo}/${s.effect})`).join(' ') : '无'));
@@ -3506,10 +3654,10 @@ async function mockAI(messages, opt){
 ◆选项|平和|走进学院大门
 ◆选项|机缘|先绕去灰塔看看
 ◆人物|小传|艾琳·维尔|学院首席|银环学院首席，银白长发，剑鞘空着；话少，却把每张脸都记得很清。|清茶、剑谱|被同情
-◆旬末|环修=+2|回响=0|寿元=-10天|灵金=0|异常=无|事件=无
+◆旬末|环修=+2|回响=0|灵金=0|异常=无|事件=无
 ◆状态|姓名=清微|性别=男|年龄=18|称号=新生|环位=启环·初期|环修=2/100|学派=银环学院·新生
 ◆状态|属性=才性12(0/100) 灵觉13(0/100) 意志10(0/100) 术力11(0/100) 迅捷9(0/100) 气运12(0/100)|魅力=清秀|血脉=凡体|源=霜
-◆状态|气血=100/100|咒力=60/60|神念=30/30|回响=0/100|寿元=90/90
+◆状态|气血=100/100|咒力=60/60|神念=30/30|回响=0/100
 ◆状态|灵金=150|异常=无|时间=回响历321年·春·花月·中旬|旬数=第2旬|本旬已用=0天|地点=银环城·学院
 ◆状态|秘典=1/4（出战 1/4）|背包=2/20格|装备=—
 ◆状态|任务=无|命途=无
@@ -3593,10 +3741,7 @@ async function runTurn(){
       scrollBottom();
     }
     handleBattle(parsed, {});
-    if ((G._newBios || []).length){
-      const nm = G._newBios.shift(); G._newBios = [];
-      if (nm) setTimeout(() => openNpcBio(nm), 150);
-    }
+    if ((G._newBios || []).length) setTimeout(pumpBioQueue, 150);
     if (parsed.rejected){
       const ib = $('#inputBox');
       ib.value = lastUserText || '';
@@ -3686,7 +3831,7 @@ const INTRO_PAGES = [
     <p><em>场景回合</em>：战斗、情缘是「场景回合」，不推进历法、不受 10 天限制，结束回到当前旬。</p>
     <p><em>自由输入</em>：面板选项只是快捷方式，你可以输入任何行动；涉及概率的事由系统掷 1d100 公开判定。</p>
     <p><em>问问题</em>：可以随时问规则 / 数值 / 设定，AI 会完整作答且不推进时间。</p>
-    <p>寿元在倒计时（每旬 −10 天）；每回合末尾的状态卡会被自动记下。</p>`, },
+    <p>每回合末尾的状态卡会被自动记下；状态栏可随时查看 六维 / 声望 / 贡献 / 当前目标与条件。</p>`, },
   { k:'战斗', t:'回合制战斗', html:`
     <p>每轮按<em>迅捷</em>排序行动。三资源：<em>气血 · 咒力 · 神念</em>；施法还会累加回响。</p>
     <p><em>10 种行动：</em>施咒 / 自创咒式（回响 ×2）/ 咏唱（蓄力，威力 ×2.5，可被打断）/ 咒盾或闪避 / 用物（药剂、卷轴）/ 召唤·同伴指令 / 观察（下击必暴 + 揭示弱点）/ 交涉 / 遁走 / 余响权柄（回响 ≥60）。</p>
@@ -3696,7 +3841,7 @@ const INTRO_PAGES = [
     <p><em>引导标注：</em>每个战斗选项都带标签——<em>〔克制·光×1.3〕〔破盾-1〕〔施加：冻结1轮〕〔命中95%〕〔预计伤害≈96〕〔咒力-25〕</em>；每轮还有一句战术提示。照着标签出招就能打出配合。</p>
     <p>新手前 3 场战斗有保护（不会直接陨落）；失败会重伤 / 被俘，战前「九死一生」的敌人别硬碰。</p>`, },
   { k:'成长', t:'环位 · 咒式 · 属性', html:`
-    <p><em>九阶环位：</em>启环 → 一环·术士 → 二环·咒师 → 三环·法师 → 四环·大法师 → 五环·奥法师 → 六环·环主 → 七环·半神 → 环神。每环 4 小阶；寿元 90 → ∞。</p>
+    <p><em>九阶环位：</em>启环 → 一环·术士 → 二环·咒师 → 三环·法师 → 四环·大法师 → 五环·奥法师 → 六环·环主 → 七环·半神 → 环神。每环 4 小阶。</p>
     <p><em>环修：</em>研习（×2）、学院课程、战斗、事件；环位越高越慢。小阶满了可突破；大环位三选一：人道（魔核药剂）/ 地道（天材地宝）/ 天道（原符 + 渡环劫，加成最高）。失败会重伤、跌阶甚至陨落。</p>
     <p><em>六维：</em>才性 / 灵觉 / 意志 / 术力 / 迅捷 / 气运。各有熟练度，满 100 升 1 点；研习对应属性 1 旬 +20；气运只能靠奇遇。上限 = 20 + 环位×3。</p>
     <p><em>咒式：</em>源（焰霜雷岩森影光 + 禁源 虚时心死）· 形（矢盾域链印兽身眼门）· 理（爆追缚穿封愈唤蚀镜陨盟）。内置 <em>90 个参考咒式</em>；品阶 凡/灵/秘/禁/神；熟练度 初窥→熟练→精通→大师→宗师。</p>
@@ -3713,12 +3858,14 @@ const INTRO_PAGES = [
     <p><em>朋友线：</em>相识 → <em>朋友(40)</em> → <em>挚友(70)</em> → <em>生死之交(90+)</em>。互动同样涨好感（并肩、帮忙、送礼、共饮、救命）。朋友剧情有 6 类：并肩 / 托付 / 共饮 / 救命 / 旧事 / 远行。挚友可入队、解锁同调咒式、在主线为你站队。</p>
     <p><em>恋人线：</em>心动(60) → 3 幕约会（逛街 / 夜市 / 城堡露台 / 城墙看星 / 雨夜…）→ 誓约(80) → 3 幕专属告白（接受 / 拒绝 / 暂缓）→ 魂契(100+) → 专属结局线。</p>
     <p><em>任何角色都可以攻略</em>——包括 10 名特殊 NPC，也包括 AI 现场生成的路人、店主、佣兵。好感上涨看喜好与事件；失信、伤害其亲友、立场冲突会掉好感；同时攻略多人可能触发修罗场。</p>
+    <p><em>互动窗口：</em>底部点「互动」——每旬有 <em>3 次</em>机会（同一人 3 次，或三个人各 1 次），<em>不占旬回合</em>：这旬照常可以冒险。可做：闲聊 / 共餐 / 送礼 / 切磋请教 / 约会出行（恋人·朋友线）/ 表白（恋人线 好感 ≥80）。朋友与恋人的日常内容主要在这里发生，互动同样涨好感。</p>
     <p><em>全性向</em>：玩家性别自定，攻略不分性别；也可只走友谊 / 师徒 / 结义 / 宿敌 / 契约。</p>
     <p><em>尺度</em>：默认成人档；亲密场景 4 幕（铺垫 → 前戏 → 结合 → 余韵）完整描写、不略写，敏感词用拼音 / 首字母；每幕都能选择「停下」；设置里可改全年龄 / R15。</p>`, },
   { k:'界面', t:'界面 · 怎么玩', html:`
-    <p><em>顶栏：</em>只显示 时间 / 旬数 / 场景（点左侧标题可回标题画面）。<em>所有快捷指令都在底部输入栏上方</em>：状态 · 任务 · 商店 · 背包 · 秘典 · 人物 · 存档 · 设置 · 帮助 ｜ 研习 · 探索 · 赶路 · 休整 · 打听 · 突破。</p>
+    <p><em>创角：</em>选完模式后会进入「创角」界面，一次填完 姓名 / 性别 / 年龄 / 外貌 / 出身 / 道途 / 血脉 / 主源 / 六维（<em>70 点</em>）/ 天赋，点「完成创角」即可开场；也可以先点「🎲 随机生成」。</p>
+    <p><em>顶栏：</em>只显示 时间 / 旬数 / 场景（点左侧标题可回标题画面）。<em>所有快捷指令都在底部输入栏上方</em>：状态 · 任务 · 商店 · 背包 · 秘典 · 人物 · 互动 · 存档 · 设置 · 帮助 ｜ 研习 · 探索 · 赶路 · 休整 · 打听 · 突破。</p>
     <p><em>侧栏：</em>
-      ① 状态卡（姓名 / 环位 / 气血·咒力·神念·回响·寿元·环修 / <em>六维</em> / 时间 · 地点 · 灵金 · <em>声望</em> · <em>贡献</em>（按 8 个组织分别记录的小标签）· 背包 · 秘典）；
+      ① 状态卡（姓名 / 环位 / 气血·咒力·神念·回响·环修 / <em>六维</em> / 时间 · 地点 · 灵金 · <em>声望</em> · <em>贡献</em>（按 8 个组织分别记录的小标签）· 背包 · 秘典）；
       ② <em>当前目标 · 条件</em>（命途第几幕与指引、任务要求与剩余期限、主线、可突破提醒、回响 ≥70 警告）；
       ③ 出战技能；
       ④ 好感。</p>
@@ -3729,10 +3876,175 @@ const INTRO_PAGES = [
 ];
 let introIdx = 0;
 function showScreen(name){
-  ['screenTitle', 'screenIntro', 'screenMode', 'screenGame'].forEach(id => { const el = $('#' + id); if (el) el.classList.add('hidden'); });
-  const map = { title:'#screenTitle', intro:'#screenIntro', mode:'#screenMode', game:'#screenGame' };
+  ['screenTitle', 'screenIntro', 'screenMode', 'screenSetup', 'screenGame'].forEach(id => { const el = $('#' + id); if (el) el.classList.add('hidden'); });
+  const map = { title:'#screenTitle', intro:'#screenIntro', mode:'#screenMode', setup:'#screenSetup', game:'#screenGame' };
   const el = $(map[name] || '#screenTitle'); if (el) el.classList.remove('hidden');
   window.scrollTo(0, 0);
+}
+
+/* ================= 创角界面（表单） ================= */
+const SETUP_ORIGINS = [
+  { k:'边境村童', d:'意志+2，见过追响者' }, { k:'没落贵族', d:'灵金+200，家族封印咒物' }, { k:'学院旁听生', d:'才性+2，已识破 1 个凡咒' },
+  { k:'商队孤儿', d:'迅捷+2，各地人脉' }, { k:'遗迹拾荒者', d:'灵觉+2，携原符残片' }, { k:'养龙人之后', d:'龙语亲和' },
+  { k:'圣堂弃徒', d:'能感知回响，被圣堂通缉' }, { k:'异乡人', d:'知道剧情碎片（meta 提示），气运+1' },
+  { k:'魔法世家庶子', d:'获残缺古咒典' }, { k:'半魔后裔', d:'魔裔血脉（稀有）' }
+];
+const SETUP_PATHS = ['求真','登神','守护','复仇','逍遥','野心'];
+const SETUP_BLOODS = [
+  { k:'凡体', d:'+1 天赋点' }, { k:'龙裔', d:'咒力上限+20%，鳞甲' }, { k:'精灵裔', d:'可省咏唱' }, { k:'魔裔', d:'回响−20%，被圣堂敌视' },
+  { k:'星裔', d:'占卜、气运+2' }, { k:'巨人裔', d:'气血+30%' }, { k:'妖精裔', d:'幻术+20%' }, { k:'反咒体', d:'受法伤−50%，自施法回响×2' },
+  { k:'回响体', d:'初始回响40，上限+20' }, { k:'神血残', d:'全属性+2，可学神咒' }
+];
+const SETUP_SOURCES = ['焰','霜','雷','岩','森','影','光'];
+const SETUP_STATS = [['才性','学习速度'],['灵觉','洞察/命中'],['意志','抗性/突破'],['术力','伤害'],['迅捷','先手/逃生'],['气运','暴击/奇遇']];
+const SETUP_TALENTS = [
+  { k:'过目成诵', d:'才性+3' }, { k:'灵觉敏锐', d:'灵觉+3' }, { k:'心如止水', d:'意志+3' }, { k:'术力通达', d:'术力+3' }, { k:'身轻如燕', d:'迅捷+3' }, { k:'天命所钟', d:'气运+3' },
+  { k:'魔素亲和', d:'咒力上限+50' }, { k:'龙鳞之躯', d:'气血上限+80' }, { k:'双源共鸣', d:'可双源咒式' }, { k:'咒式天才', d:'自创回响−20%' }, { k:'静默之体', d:'回响−20%' },
+  { k:'魅影', d:'魅力升一档' }, { k:'血誓', d:'负面：气血−50，换 2 点', negative:true }
+];
+const SETUP_TOTAL = 70;
+let setupState = null;
+
+function beginSetup(mode){
+  setupState = {
+    mode: mode || 'free', name:'清微', gender:'男', genderCustom:'', age:18, look:'',
+    origin:'', path:'', blood:'', src:'',
+    stats: { 才性:12, 灵觉:12, 意志:12, 术力:12, 迅捷:11, 气运:11 },
+    talents: []
+  };
+  renderSetup(); showScreen('setup');
+}
+function renderSetup(){
+  if (!setupState) return;
+  const s = setupState;
+  const card = $('#setupCard'); card.innerHTML = '';
+  card.appendChild(h('div', { style:'font-size:12px;letter-spacing:.2em;color:var(--gold)' }, '创 角 · 一步完成'));
+  card.appendChild(h('h2', {}, '捏一个施法者'));
+  card.appendChild(h('p', { class:'sdesc' }, '填好之后点「完成创角」，AI 会直接开场（不必逐项打字）。带卡片的选择项点一下就选中。'));
+
+  card.appendChild(h('div', { class:'stp' }, '一 · 基本信息'));
+  const r1 = h('div', { class:'srow' });
+  const inName = h('input', { type:'text', value: s.name, maxlength:'12', placeholder:'名字' }); inName.oninput = () => { s.name = inName.value; };
+  const selGender = h('select'); ['男','女','自定义'].forEach(g => selGender.appendChild(h('option', { value:g }, g))); selGender.value = s.gender;
+  const inCustom = h('input', { type:'text', placeholder:'如：不辨雌雄', value: s.genderCustom }); inCustom.oninput = () => { s.genderCustom = inCustom.value; };
+  const customLbl = h('label', { style:'flex:1 1 150px' + (s.gender === '自定义' ? '' : ';display:none') }, '自定义性别', inCustom);
+  selGender.onchange = () => { s.gender = selGender.value; customLbl.style.display = s.gender === '自定义' ? '' : 'none'; };
+  const inAge = h('input', { type:'number', min:'16', max:'60', value: s.age }); inAge.oninput = () => { s.age = inAge.value; };
+  const inLook = h('input', { type:'text', placeholder:'随意写：高瘦、总戴兜帽、左眉有疤…', value: s.look }); inLook.oninput = () => { s.look = inLook.value; };
+  r1.append(h('label', {}, '姓名', inName), h('label', {}, '性别', selGender), h('label', {}, '年龄（16~60）', inAge), h('label', { style:'flex:2 1 200px' }, '外貌（AI 据此定魅力）', inLook), customLbl);
+  card.appendChild(r1);
+
+  card.appendChild(h('div', { class:'stp' }, '二 · 出身', h('small', {}, '必选 · 决定初始加成与开局切入点')));
+  const gOrig = h('div', { class:'sgrid' });
+  SETUP_ORIGINS.forEach(o => {
+    const b = h('button', { class:'sopt' + (s.origin === o.k ? ' on' : ''), type:'button' }, h('b', {}, o.k), h('span', {}, o.d));
+    b.onclick = () => { s.origin = o.k; renderSetup(); };
+    gOrig.appendChild(b);
+  });
+  card.appendChild(gOrig);
+
+  card.appendChild(h('div', { class:'stp' }, '三 · 道途', h('small', {}, '必选 · 决定主线倾向与结局权重')));
+  const rowPath = h('div', { class:'chiprow' });
+  SETUP_PATHS.forEach(p => { const b = h('button', { class:'schip' + (s.path === p ? ' on' : ''), type:'button' }, p); b.onclick = () => { s.path = p; renderSetup(); }; rowPath.appendChild(b); });
+  card.appendChild(rowPath);
+
+  card.appendChild(h('div', { class:'stp' }, '四 · 血脉', h('small', {}, '必选')));
+  const gBlood = h('div', { class:'sgrid' });
+  SETUP_BLOODS.forEach(o => {
+    const b = h('button', { class:'sopt' + (s.blood === o.k ? ' on' : ''), type:'button' }, h('b', {}, o.k), h('span', {}, o.d));
+    b.onclick = () => { s.blood = o.k; renderSetup(); };
+    gBlood.appendChild(b);
+  });
+  card.appendChild(gBlood);
+
+  card.appendChild(h('div', { class:'stp' }, '五 · 主源', h('small', {}, '必选 · 决定初始咒式与亲和')));
+  const rowSrc = h('div', { class:'chiprow' });
+  SETUP_SOURCES.forEach(sr => {
+    const b = h('button', { class:'schip' + (s.src === sr ? ' on' : ''), type:'button', style: s.src === sr ? 'background:' + (SRC_COLORS[sr] || '#6C5BA6') + ';border-color:' + (SRC_COLORS[sr] || '#6C5BA6') : '' }, sr);
+    b.onclick = () => { s.src = sr; renderSetup(); }; rowSrc.appendChild(b);
+  });
+  card.appendChild(rowSrc);
+
+  const used = Object.values(s.stats).reduce((a, b) => a + b, 0);
+  card.appendChild(h('div', { class:'stp' }, '六 · 六维分配', h('small', {}, '共 ' + SETUP_TOTAL + ' 点 · 单项 1~15 · 已分配 ' + used + ' · 剩余 ' + (SETUP_TOTAL - used) )));
+  SETUP_STATS.forEach(([k, d]) => {
+    const bm = h('button', { class:'sbtn', type:'button' }, '−'); bm.disabled = s.stats[k] <= 1;
+    bm.onclick = () => { if (s.stats[k] > 1){ s.stats[k]--; renderSetup(); } };
+    const bp = h('button', { class:'sbtn', type:'button' }, '+'); bp.disabled = s.stats[k] >= 15 || (SETUP_TOTAL - used) <= 0;
+    bp.onclick = () => { if (s.stats[k] < 15 && (SETUP_TOTAL - used) > 0){ s.stats[k]++; renderSetup(); } };
+    card.appendChild(h('div', { class:'sstat' },
+      h('span', { class:'sn' }, k), h('span', { class:'sd' }, d), bm, h('span', { class:'sv' }, String(s.stats[k])), bp,
+      h('span', { class:'sbar' }, h('i', { style:'width:' + Math.min(100, s.stats[k] / 15 * 100) + '%' }))));
+  });
+
+  const hasBloodOath = s.talents.indexOf('血誓') >= 0;
+  const tBudget = 5 + (hasBloodOath ? 2 : 0);
+  const tUsed = s.talents.filter(t => t !== '血誓').length;
+  card.appendChild(h('div', { class:'stp' }, '七 · 天赋', h('small', {}, '可用 ' + tBudget + ' 点 · 已选 ' + tUsed + ' 点（「血誓」为负面天赋，额外 +2 点）')));
+  const rowTal = h('div', { class:'chiprow' });
+  SETUP_TALENTS.forEach(t => {
+    const on = s.talents.indexOf(t.k) >= 0;
+    const b = h('button', { class:'schip small' + (on ? ' on' : ''), type:'button', title: t.d }, t.k + ' · ' + t.d);
+    b.onclick = () => {
+      if (on){ s.talents = s.talents.filter(x => x !== t.k); renderSetup(); return; }
+      if (t.k !== '血誓' && tUsed >= tBudget){ toast('天赋点不够了'); return; }
+      s.talents.push(t.k); renderSetup();
+    };
+    rowTal.appendChild(b);
+  });
+  card.appendChild(rowTal);
+
+  const foot = h('div', { class:'setup-foot' });
+  const rem = h('span', { class:'rem' }, '六维剩余 ', h('b', { class: (SETUP_TOTAL - used) ? 'bad' : '' }, String(SETUP_TOTAL - used)), ' 点 · 天赋剩余 ', h('b', {}, String(Math.max(0, tBudget - tUsed))), ' 点');
+  const btns = h('div', { class:'fbtns' });
+  const bBack = h('button', { class:'btn small ghost', type:'button' }, '← 返回'); bBack.onclick = () => showScreen('mode');
+  const bRand = h('button', { class:'btn small', type:'button' }, '🎲 随机生成'); bRand.onclick = setupRandomize;
+  const bGo = h('button', { class:'btn primary', type:'button' }, '完成创角 →'); bGo.onclick = submitSetup;
+  btns.append(bBack, bRand, bGo);
+  foot.append(rem, btns);
+  card.appendChild(foot);
+}
+function setupRandomize(){
+  const s = setupState; if (!s) return;
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  s.origin = pick(SETUP_ORIGINS).k;
+  s.path = pick(SETUP_PATHS);
+  s.blood = pick(SETUP_BLOODS).k;
+  s.src = pick(SETUP_SOURCES);
+  const st = {}; SETUP_STATS.forEach(([k]) => { st[k] = 1; });
+  let left = SETUP_TOTAL - SETUP_STATS.length;
+  while (left > 0){ const k = pick(SETUP_STATS)[0]; if (st[k] < 15){ st[k]++; left--; } }
+  s.stats = st;
+  const pool = SETUP_TALENTS.filter(t => !t.negative).map(t => t.k);
+  s.talents = [];
+  for (let i = 0; i < 5; i++){ const idx = Math.floor(Math.random() * pool.length); s.talents.push(pool[idx]); pool.splice(idx, 1); }
+  renderSetup();
+}
+function submitSetup(){
+  const s = setupState; if (!s) return;
+  const used = Object.values(s.stats).reduce((a, b) => a + b, 0);
+  if (used !== SETUP_TOTAL){ toast('六维需要正好分配 ' + SETUP_TOTAL + ' 点，当前 ' + used); return; }
+  if (!s.origin || !s.path || !s.blood || !s.src){ toast('请先选择：出身 / 道途 / 血脉 / 主源'); return; }
+  const name = String(s.name || '').trim() || '清微';
+  const gender = s.gender === '自定义' ? (String(s.genderCustom || '').trim() || '自定义') : s.gender;
+  const age = Math.max(16, Math.min(60, parseInt(s.age, 10) || 18));
+  const look = String(s.look || '').trim() || '寻常打扮，眼神很静';
+  const statStr = SETUP_STATS.map(([k]) => k + s.stats[k]).join(' ');
+  const talents = s.talents.length ? s.talents.join('、') : '无';
+  const hasOath = s.talents.indexOf('血誓') >= 0;
+  const msg = `【创角完成】玩家已在创角界面完成角色填写，请直接采用以下数据（不要再提问、不要再输出创角面板）：\n` +
+    `姓名：${name}｜性别：${gender}｜年龄：${age}｜外貌：${look}\n` +
+    `出身：${s.origin}｜道途：${s.path}｜血脉：${s.blood}｜主源：${s.src}\n` +
+    `六维（共 ${SETUP_TOTAL} 点）：${statStr}\n` +
+    `天赋（5 点${hasOath ? ' + 血誓额外 2 点' : ''}）：${talents}\n` +
+    `请按系统提示词第五章「收到【创角完成】后你要做的」1~6 步执行：计算派生数值 → 登记初始咒式 → 输出状态卡（无寿元字段）→ 进入第 1 旬引导旬。`;
+  const mode = s.mode;
+  setupState = null;
+  startGame(mode, msg);
+}
+function chooseMode(mode){
+  if (!apiReady() && !window.__mock){ pendingStartMode = mode; toast('先在「设置」里填好 API 地址 / Key / 模型'); openSettings(); return; }
+  beginSetup(mode);
 }
 function showIntro(){ introIdx = 0; renderIntro(); showScreen('intro'); }
 function renderIntro(){
@@ -3761,6 +4073,7 @@ function buildChips(){
     ['背包', () => openBackpack()],
     ['秘典', openSpellbook],
     ['人物', openNPCs],
+    ['互动', () => openInteract()],
     ['存档', openSaves],
     ['设置', openSettings],
     ['帮助', openHelp],
@@ -3809,14 +4122,13 @@ function rerenderHistory(){
   });
   scrollBottom();
 }
-function startGame(mode){
-  if (!apiReady() && !window.__mock){ pendingStartMode = mode; toast('先在「设置」里填好 API 地址 / Key / 模型'); openSettings(); return; }
+function startGame(mode, creationMsg){
   cfg.mode = mode; saveCfg();
   G = defaultG(mode); G.started = true;
   $('#story').innerHTML = '';
   enterGame();
   const bootId = mode === 'sys' ? 'p_bootSys' : (mode === 'fate' ? 'p_bootFate' : 'p_bootNew');
-  sendInput(P(bootId), { hideUser: true });
+  sendInput(P(bootId) + (creationMsg ? '\n\n' + creationMsg : ''), { hideUser: true });
 }
 function continueGame(){
   const s = loadSaves();
@@ -3845,7 +4157,7 @@ function bindUi(){
   $('#btnSettingsTitle').addEventListener('click', openSettings);
   $('#btnHelpTitle').addEventListener('click', openHelp);
   $('#btnModeBack').addEventListener('click', () => showScreen('intro'));
-  $$('.mode-card').forEach(c => c.addEventListener('click', () => startGame(c.getAttribute('data-mode'))));
+  $$('.mode-card').forEach(c => c.addEventListener('click', () => chooseMode(c.getAttribute('data-mode'))));
 
   $('#tbBrand').addEventListener('click', () => { if (confirm('回到标题画面？（自动存档已保存）')) { showScreen('title'); renderTitleState(); } });
   const bd = $('#sideBackdrop'); if (bd) bd.addEventListener('click', () => toggleSide(false));
@@ -3891,8 +4203,23 @@ function init(){
   const q = new URLSearchParams(location.search);
   if (q.get('demo')) setTimeout(() => runDemo(q), 60);
   if (q.get('mock')){ window.__mock = true; if (q.get('autostart')) setTimeout(() => startGame(q.get('autostart')), 120); }
+  if (q.get('mock') && q.get('autosetup')){ setTimeout(() => { beginSetup(q.get('autosetup')); setupRandomize(); submitSetup(); }, 100); }
   if (q.get('screen') === 'intro'){ introIdx = Math.max(0, Math.min(INTRO_PAGES.length - 1, parseInt(q.get('intro') || '0', 10) || 0)); renderIntro(); showScreen('intro'); }
   else if (q.get('screen') === 'mode') showScreen('mode');
+  else if (q.get('screen') === 'setup') beginSetup(q.get('mode') || 'free');
+  if (q.get('biotest')){
+    G = defaultG('free'); G.started = true;
+    G.npcs = [{ name:'艾琳·维尔', fav:5, met:false }, { name:'凯尔·灰语', fav:0, met:false }];
+    G._newBios = ['艾琳·维尔', '凯尔·灰语'];
+    enterGame();
+    setTimeout(() => pumpBioQueue(), 80);
+    setTimeout(() => {
+      const t = document.querySelector('.modal-head span'); const pre = document.createElement('pre'); pre.id = 'b1'; pre.textContent = 'B1:' + (t ? t.textContent : 'NONE'); document.body.appendChild(pre); closeModal();
+    }, 450);
+    setTimeout(() => {
+      const t = document.querySelector('.modal-head span'); const pre = document.createElement('pre'); pre.id = 'b2'; pre.textContent = 'B2:' + (t ? t.textContent : 'NONE'); document.body.appendChild(pre);
+    }, 1000);
+  }
   if (q.get('timetest')){
     const t = { year:321, season:'春', month:'萌月', xun:'上旬', usedDays:0 };
     const seq = [timeStr(t)];
@@ -3935,7 +4262,7 @@ function runDemo(q){
     '姓名':'清微','性别':'男','年龄':'18','称号':'新生','环位':'二环·咒师·初期','环修':'42/150','学派':'银环学院·正式生',
     '属性':'才性13(40/165) 灵觉14(10/170) 意志11(20/155) 术力12(55/160) 迅捷10(0/150) 气运12(0/160)',
     '魅力':'清秀','血脉':'精灵裔','源':'霜森',
-    '气血':'76/100','咒力':'67/100','神念':'30/40','回响':'78/100','寿元':'88/90',
+    '气血':'76/100','咒力':'67/100','神念':'30/40','回响':'78/100',
     '灵金':'480','异常':'无','时间':'回响历321年·春·中旬','旬数':'第5旬','本旬已用':'0天','地点':'银环城·学院',
     '秘典':'4/6（出战 4/6）','背包':'6/24格','装备':'霜语法杖/学徒法袍/灵泉戒指/—','任务':'护送商队 第1/2旬','命途':'钟鸣之夜 第2/4幕（剩2旬）',
     '好感':'艾琳·维尔38 · 凯尔·灰语12 · 希尔薇娅·诺5','主线':'钟声每夜三响——你总觉得不是旧钟。'
@@ -3989,10 +4316,10 @@ function runDemo(q){
 ◆选项|机缘|去图书馆借阅霜院残页
 ◆选项|探索|下课后去灰市转转
 ◆行|（这条写在面板之外，应自动显示为正文）
-◆旬末|环修=+8|回响=+2|寿元=-10天|灵金=0|异常=无|事件=无
+◆旬末|环修=+8|回响=+2|灵金=0|异常=无|事件=无
 ◆状态|姓名=清微|性别=男|年龄=18|称号=新生|环位=二环·咒师·初期|环修=50/150|学派=银环学院·正式生
 ◆状态|属性=才性13(40/165) 灵觉14(10/170) 意志11(20/155) 术力12(55/160) 迅捷10(0/150) 气运12(0/160)|魅力=清秀|血脉=精灵裔|源=霜森
-◆状态|气血=76/100|咒力=67/100|神念=30/40|回响=82/100|寿元=88/90
+◆状态|气血=76/100|咒力=67/100|神念=30/40|回响=82/100
 ◆状态|灵金=480|声望=25|贡献=银环学院12 · 风铃公会18 · 金雀花商会0 · 静默圣堂0 · 王都法师塔0 · 余烬会0 · 稷下灵台0 · 来客0|异常=无|时间=回响历321年·春·花月·下旬|旬数=第6旬|本旬已用=0天|地点=银环城·学院
 ◆状态|秘典=4/6（出战 4/6）|背包=6/24格|装备=霜语法杖/学徒法袍/灵泉戒指/—
 ◆状态|任务=护送商队 第1/2旬|命途=钟鸣之夜 第2/4幕（剩2旬）
@@ -4020,6 +4347,7 @@ function runDemo(q){
     if (m === 'bag') openBackpack(); else if (m === 'spell') openSpellbook(); else if (m === 'tasks') openTasks();
     else if (m === 'shop') openShop(); else if (m === 'npc') openNPCs(); else if (m === 'settings') openSettings();
     else if (m === 'help') openHelp(); else if (m === 'saves') openSaves();
+    else if (m === 'interact') openInteract(); else if (m === 'bio') openNpcBio('艾琳·维尔');
   };
   if (q.get('view') === 'story'){ scrollBottom(); doModal(); return; }
 
